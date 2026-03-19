@@ -1,0 +1,5 @@
+".\Output\STARTUP.obj",
+".\Output\uart.obj",
+".\Output\MP3.obj" 
+TO ".\Output\mp3" 
+PRINT(".\mp3.m51") RAMSIZE(256) 
