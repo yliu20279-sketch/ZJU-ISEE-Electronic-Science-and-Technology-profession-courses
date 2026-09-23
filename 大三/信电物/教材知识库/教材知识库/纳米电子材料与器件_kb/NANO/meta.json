@@ -1,0 +1,1678 @@
+{
+  "book": "Nanotechnology for Electronic Materials and Devices",
+  "code": "NANO",
+  "source_pdf": "C:/Users/puppy/QSYNC/浙大/课程/Microelectronics devices and circuits/MITLectureNotes-MicroelectronicDevices/TextBooks/Nanotechnology for Electronic Materials and Devices.pdf",
+  "stats": {
+    "chunks": 770,
+    "sections": 44,
+    "chars": 922144,
+    "formulas": 366,
+    "figures": 72,
+    "pages": [
+      1,
+      371
+    ]
+  },
+  "toc": [
+    {
+      "title": "0387233490",
+      "level": 1,
+      "label_page": 1,
+      "src_page": null,
+      "page": 0
+    },
+    {
+      "title": "Nanotechnology for Electronic\rMaterials and Devices",
+      "level": 1,
+      "label_page": 4,
+      "src_page": null,
+      "page": 3
+    },
+    {
+      "title": "Copyright Page",
+      "level": 1,
+      "label_page": 5,
+      "src_page": null,
+      "page": 4
+    },
+    {
+      "title": "Preface",
+      "level": 1,
+      "label_page": 6,
+      "src_page": null,
+      "page": 5
+    },
+    {
+      "title": "Table of contents",
+      "level": 1,
+      "label_page": 8,
+      "src_page": null,
+      "page": 7
+    },
+    {
+      "title": "1\rA Hybrid Route from CMOS to\rNano and Molecular Electronics",
+      "level": 1,
+      "label_page": 9,
+      "src_page": null,
+      "page": 8
+    },
+    {
+      "title": "1.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 9,
+      "src_page": null,
+      "page": 8
+    },
+    {
+      "title": "1.2. MICROELECTRONICS TOWARD THE NANO ERA",
+      "level": 2,
+      "label_page": 9,
+      "src_page": null,
+      "page": 8
+    },
+    {
+      "title": "1.2.1. Moore's Laws and MOSFET Paradigm",
+      "level": 3,
+      "label_page": 10,
+      "src_page": null,
+      "page": 9
+    },
+    {
+      "title": "1.2.2. The Menu of the Silicon Technology",
+      "level": 3,
+      "label_page": 13,
+      "src_page": null,
+      "page": 12
+    },
+    {
+      "title": "1.2.2.1. Photolithography",
+      "level": 4,
+      "label_page": 13,
+      "src_page": null,
+      "page": 12
+    },
+    {
+      "title": "1.2.2.2. Oxidation",
+      "level": 4,
+      "label_page": 15,
+      "src_page": null,
+      "page": 14
+    },
+    {
+      "title": "1.2.2.3. Doping",
+      "level": 4,
+      "label_page": 15,
+      "src_page": null,
+      "page": 14
+    },
+    {
+      "title": "1.2.2.4. Etching",
+      "level": 4,
+      "label_page": 16,
+      "src_page": null,
+      "page": 15
+    },
+    {
+      "title": "1.2.2.5. Deposition",
+      "level": 4,
+      "label_page": 17,
+      "src_page": null,
+      "page": 16
+    },
+    {
+      "title": "1.2.3. The Historical Evolution of Microelectronics",
+      "level": 3,
+      "label_page": 18,
+      "src_page": null,
+      "page": 17
+    },
+    {
+      "title": "1.2.4. Trying to Sustain the Validity of the First Moore Law",
+      "level": 3,
+      "label_page": 20,
+      "src_page": null,
+      "page": 19
+    },
+    {
+      "title": "1.2.5. Theoretical Limits of Computation",
+      "level": 3,
+      "label_page": 23,
+      "src_page": null,
+      "page": 22
+    },
+    {
+      "title": "1.3. MOLECULAR ELECTRONICS",
+      "level": 2,
+      "label_page": 26,
+      "src_page": null,
+      "page": 25
+    },
+    {
+      "title": "1.3.1. Molecules of Potential Interest for Molecular Electronics",
+      "level": 3,
+      "label_page": 26,
+      "src_page": null,
+      "page": 25
+    },
+    {
+      "title": "1.3.1.1. Molecules Involving Internal Redox",
+      "level": 4,
+      "label_page": 27,
+      "src_page": null,
+      "page": 26
+    },
+    {
+      "title": "1.3.1.2. Molecules Involving External Redox",
+      "level": 4,
+      "label_page": 28,
+      "src_page": null,
+      "page": 27
+    },
+    {
+      "title": "1.3.2. Molecular Electronics Ex Novo",
+      "level": 3,
+      "label_page": 30,
+      "src_page": null,
+      "page": 29
+    },
+    {
+      "title": "1.3.2.1. Supramolecular Systems as Simple Solid-State Devices",
+      "level": 4,
+      "label_page": 30,
+      "src_page": null,
+      "page": 29
+    },
+    {
+      "title": "1.3.2.2. A Molecular Random Access Memory",
+      "level": 4,
+      "label_page": 32,
+      "src_page": null,
+      "page": 31
+    },
+    {
+      "title": "1.3.3. Hybrid Routes to Molecular Electronics",
+      "level": 3,
+      "label_page": 36,
+      "src_page": null,
+      "page": 35
+    },
+    {
+      "title": "1.3.3.1. An Opportunistic Approach",
+      "level": 4,
+      "label_page": 36,
+      "src_page": null,
+      "page": 35
+    },
+    {
+      "title": "1.3.3.2. A Dedicated Approach",
+      "level": 4,
+      "label_page": 39,
+      "src_page": null,
+      "page": 38
+    },
+    {
+      "title": "1.4. IMPLEMENTATION OF THE DEDICATED HYBRID ROUTE",
+      "level": 2,
+      "label_page": 40,
+      "src_page": null,
+      "page": 39
+    },
+    {
+      "title": "1.4.1. Preparing the Host",
+      "level": 3,
+      "label_page": 40,
+      "src_page": null,
+      "page": 39
+    },
+    {
+      "title": "1.4.1.1. The Spacer Patterning Technology",
+      "level": 4,
+      "label_page": 40,
+      "src_page": null,
+      "page": 39
+    },
+    {
+      "title": "1.4.1.2. The Multispacer Patterning Technology",
+      "level": 4,
+      "label_page": 41,
+      "src_page": null,
+      "page": 40
+    },
+    {
+      "title": "1.4.2. Inserting the Guest",
+      "level": 3,
+      "label_page": 44,
+      "src_page": null,
+      "page": 43
+    },
+    {
+      "title": "1.4.3. Addressable Nanowires and the Nano-to-Lϊtho Link",
+      "level": 3,
+      "label_page": 47,
+      "src_page": null,
+      "page": 46
+    },
+    {
+      "title": "1.4.4. Circuit and Process Architecture",
+      "level": 3,
+      "label_page": 50,
+      "src_page": null,
+      "page": 49
+    },
+    {
+      "title": "1.5. READING AND WRITING MOLECULES AS QUANTUM PROCESSES",
+      "level": 2,
+      "label_page": 51,
+      "src_page": null,
+      "page": 50
+    },
+    {
+      "title": "1.5.1. Conventional Flash Memory Devices",
+      "level": 3,
+      "label_page": 53,
+      "src_page": null,
+      "page": 52
+    },
+    {
+      "title": "1.5.2. A Possible Molecular Flash Device",
+      "level": 3,
+      "label_page": 55,
+      "src_page": null,
+      "page": 54
+    },
+    {
+      "title": "1.5.3. What Do We Measure Measuring Static 1 - V Characteristics of Single Molecules",
+      "level": 3,
+      "label_page": 58,
+      "src_page": null,
+      "page": 57
+    },
+    {
+      "title": "1.6. DESCRIBING SYSTEMS ON THE NANOMETRE LENGTH SCALE: BOTTOM-UP, TOP-DOWN, OR ANYTHING ELSE",
+      "level": 2,
+      "label_page": 61,
+      "src_page": null,
+      "page": 60
+    },
+    {
+      "title": "1.6.1. The Bottom-up Description of Nature",
+      "level": 3,
+      "label_page": 61,
+      "src_page": null,
+      "page": 60
+    },
+    {
+      "title": "1.6.2. The Bottom-up Construction of Physical Theories",
+      "level": 3,
+      "label_page": 62,
+      "src_page": null,
+      "page": 61
+    },
+    {
+      "title": "1.6.3. Anything Else",
+      "level": 3,
+      "label_page": 64,
+      "src_page": null,
+      "page": 63
+    },
+    {
+      "title": "1.7. CONCLUSIONS: PRELIMINARY, TENTATIVE, PROVISIONAL",
+      "level": 2,
+      "label_page": 68,
+      "src_page": null,
+      "page": 67
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 69,
+      "src_page": null,
+      "page": 68
+    },
+    {
+      "title": "2 From SOI Basics to Nano-Size MOSFETs",
+      "level": 1,
+      "label_page": 74,
+      "src_page": null,
+      "page": 73
+    },
+    {
+      "title": "2.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 74,
+      "src_page": null,
+      "page": 73
+    },
+    {
+      "title": "2.2. PRINCIPLES OF SOl TECHNOLOGY",
+      "level": 2,
+      "label_page": 75,
+      "src_page": null,
+      "page": 74
+    },
+    {
+      "title": "2.3. SOl WAFER TECHNOLOGIES",
+      "level": 2,
+      "label_page": 77,
+      "src_page": null,
+      "page": 76
+    },
+    {
+      "title": "2.3.1. Wafer Bonding",
+      "level": 3,
+      "label_page": 77,
+      "src_page": null,
+      "page": 76
+    },
+    {
+      "title": "2.3.2. Unibond",
+      "level": 3,
+      "label_page": 78,
+      "src_page": null,
+      "page": 77
+    },
+    {
+      "title": "2.3.3. Eltran",
+      "level": 3,
+      "label_page": 78,
+      "src_page": null,
+      "page": 77
+    },
+    {
+      "title": "2.3.4. SIMOX",
+      "level": 3,
+      "label_page": 79,
+      "src_page": null,
+      "page": 78
+    },
+    {
+      "title": "2.3.5. Other SOl Materials",
+      "level": 3,
+      "label_page": 79,
+      "src_page": null,
+      "page": 78
+    },
+    {
+      "title": "2.4. SOl MOSFETS",
+      "level": 2,
+      "label_page": 81,
+      "src_page": null,
+      "page": 80
+    },
+    {
+      "title": "2.4.1. Fully Depleted SOI MOSFETs",
+      "level": 3,
+      "label_page": 81,
+      "src_page": null,
+      "page": 80
+    },
+    {
+      "title": "2.4.1.1. Threshold Voltage",
+      "level": 4,
+      "label_page": 81,
+      "src_page": null,
+      "page": 80
+    },
+    {
+      "title": "2.4.1.2. Subthreshold Slope",
+      "level": 4,
+      "label_page": 82,
+      "src_page": null,
+      "page": 81
+    },
+    {
+      "title": "2.4.1.3. Transconductance",
+      "level": 4,
+      "label_page": 83,
+      "src_page": null,
+      "page": 82
+    },
+    {
+      "title": "2.4.1.4. Volume Inversion",
+      "level": 4,
+      "label_page": 83,
+      "src_page": null,
+      "page": 82
+    },
+    {
+      "title": "2.4.1.5. Defect Coupling",
+      "level": 4,
+      "label_page": 84,
+      "src_page": null,
+      "page": 83
+    },
+    {
+      "title": "2.4.1.6. Metastable Dip",
+      "level": 4,
+      "label_page": 84,
+      "src_page": null,
+      "page": 83
+    },
+    {
+      "title": "2.4.2. Partially Depleted SOI MOSFETs",
+      "level": 3,
+      "label_page": 85,
+      "src_page": null,
+      "page": 84
+    },
+    {
+      "title": "2.4.2.1. Kink Effect",
+      "level": 4,
+      "label_page": 85,
+      "src_page": null,
+      "page": 84
+    },
+    {
+      "title": "2.4.2.2. Hysteresis and Latch",
+      "level": 4,
+      "label_page": 86,
+      "src_page": null,
+      "page": 85
+    },
+    {
+      "title": "2.4.2.3. Parasitic Bipolar Transistor",
+      "level": 4,
+      "label_page": 86,
+      "src_page": null,
+      "page": 85
+    },
+    {
+      "title": "2.4.2.4. Transient and History Effects",
+      "level": 4,
+      "label_page": 86,
+      "src_page": null,
+      "page": 85
+    },
+    {
+      "title": "2.4.3 . Transition from Partial to Full Depletion",
+      "level": 3,
+      "label_page": 87,
+      "src_page": null,
+      "page": 86
+    },
+    {
+      "title": "2.5. ELECTRICAL CHARACTERIZATION TECHNIQUES FOR SOI",
+      "level": 2,
+      "label_page": 88,
+      "src_page": null,
+      "page": 87
+    },
+    {
+      "title": "2.5.1. Wafer Characterization: Ψ-MOSFET",
+      "level": 3,
+      "label_page": 88,
+      "src_page": null,
+      "page": 87
+    },
+    {
+      "title": "2.5.2. MOSFET Characteristics",
+      "level": 3,
+      "label_page": 89,
+      "src_page": null,
+      "page": 88
+    },
+    {
+      "title": "2.5.3. SIS and MOS Capacitance",
+      "level": 3,
+      "label_page": 90,
+      "src_page": null,
+      "page": 89
+    },
+    {
+      "title": "2.5.4. Charge Pumping Technique",
+      "level": 3,
+      "label_page": 90,
+      "src_page": null,
+      "page": 89
+    },
+    {
+      "title": "2.6. DIMENSIONAL EFFECTS IN SOl MOSFETs",
+      "level": 2,
+      "label_page": 91,
+      "src_page": null,
+      "page": 90
+    },
+    {
+      "title": "2.5.5. Low-Frequency Noise",
+      "level": 3,
+      "label_page": 91,
+      "src_page": null,
+      "page": 90
+    },
+    {
+      "title": "2.5.6. Drain Current Transients",
+      "level": 3,
+      "label_page": 91,
+      "src_page": null,
+      "page": 90
+    },
+    {
+      "title": "2.6.1. Short Channels",
+      "level": 3,
+      "label_page": 92,
+      "src_page": null,
+      "page": 91
+    },
+    {
+      "title": "2.6.2. Narrow Channels",
+      "level": 3,
+      "label_page": 93,
+      "src_page": null,
+      "page": 92
+    },
+    {
+      "title": "2.6.3. Channel Thickness",
+      "level": 3,
+      "label_page": 94,
+      "src_page": null,
+      "page": 93
+    },
+    {
+      "title": "2.6.3.1. Supercoupling",
+      "level": 4,
+      "label_page": 95,
+      "src_page": null,
+      "page": 94
+    },
+    {
+      "title": "2.6.3.2. Mobility Issues",
+      "level": 4,
+      "label_page": 96,
+      "src_page": null,
+      "page": 95
+    },
+    {
+      "title": "2.6.4. Ultrathin Gate Dielectric",
+      "level": 3,
+      "label_page": 97,
+      "src_page": null,
+      "page": 96
+    },
+    {
+      "title": "2.6.5. Innovative Buried Insulators",
+      "level": 3,
+      "label_page": 99,
+      "src_page": null,
+      "page": 98
+    },
+    {
+      "title": "2.7. MULTIPLE-GATE SOl MOSFETs",
+      "level": 2,
+      "label_page": 101,
+      "src_page": null,
+      "page": 100
+    },
+    {
+      "title": "2.7.1. Double-Gate MOSFETs",
+      "level": 3,
+      "label_page": 101,
+      "src_page": null,
+      "page": 100
+    },
+    {
+      "title": "2.7.2. Triple-Gate MOSFETs",
+      "level": 3,
+      "label_page": 103,
+      "src_page": null,
+      "page": 102
+    },
+    {
+      "title": "2.7.3. Gate-All-Around MOSFETs",
+      "level": 3,
+      "label_page": 105,
+      "src_page": null,
+      "page": 104
+    },
+    {
+      "title": "2.7.4. Four-Gate FEr",
+      "level": 3,
+      "label_page": 106,
+      "src_page": null,
+      "page": 105
+    },
+    {
+      "title": "2.8. CONCLUSIONS",
+      "level": 2,
+      "label_page": 107,
+      "src_page": null,
+      "page": 106
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 108,
+      "src_page": null,
+      "page": 107
+    },
+    {
+      "title": "3 Strategies of Nanoscale Semiconductor Lasers",
+      "level": 1,
+      "label_page": 112,
+      "src_page": null,
+      "page": 111
+    },
+    {
+      "title": "3.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 112,
+      "src_page": null,
+      "page": 111
+    },
+    {
+      "title": "3.1.1. Semiconductor Laser Fundamentals",
+      "level": 3,
+      "label_page": 113,
+      "src_page": null,
+      "page": 112
+    },
+    {
+      "title": "3.1.1.1. Electrons in Semiconductor",
+      "level": 4,
+      "label_page": 113,
+      "src_page": null,
+      "page": 112
+    },
+    {
+      "title": "3.1.1.2. Photons in Semiconductor",
+      "level": 4,
+      "label_page": 115,
+      "src_page": null,
+      "page": 114
+    },
+    {
+      "title": "3.1.1.3. Semiconductor p-n Junction",
+      "level": 4,
+      "label_page": 117,
+      "src_page": null,
+      "page": 116
+    },
+    {
+      "title": "3.1.2. The Scope",
+      "level": 3,
+      "label_page": 119,
+      "src_page": null,
+      "page": 118
+    },
+    {
+      "title": "3.2. LASING FROM NANOSTRUCTURES: CARRIER CONFINEMENT",
+      "level": 2,
+      "label_page": 120,
+      "src_page": null,
+      "page": 119
+    },
+    {
+      "title": "3.2.1. Greater Color Range",
+      "level": 3,
+      "label_page": 120,
+      "src_page": null,
+      "page": 119
+    },
+    {
+      "title": "3.2.1.1. Spherical Nanocrystals: An Example",
+      "level": 4,
+      "label_page": 120,
+      "src_page": null,
+      "page": 119
+    },
+    {
+      "title": "3.2.1.2. Quantum Confinement in One, Two, and Three dimensions",
+      "level": 4,
+      "label_page": 122,
+      "src_page": null,
+      "page": 121
+    },
+    {
+      "title": "3.2.2. Higher Material Gain",
+      "level": 3,
+      "label_page": 123,
+      "src_page": null,
+      "page": 122
+    },
+    {
+      "title": "3.2.2.1. Density of States",
+      "level": 4,
+      "label_page": 123,
+      "src_page": null,
+      "page": 122
+    },
+    {
+      "title": "3.2.2.2. Material Gain",
+      "level": 4,
+      "label_page": 124,
+      "src_page": null,
+      "page": 123
+    },
+    {
+      "title": "3.2.3. Lower Lasing Threshold",
+      "level": 3,
+      "label_page": 125,
+      "src_page": null,
+      "page": 124
+    },
+    {
+      "title": "3.2.3.1 . Threshold Condition",
+      "level": 4,
+      "label_page": 125,
+      "src_page": null,
+      "page": 124
+    },
+    {
+      "title": "3.2.3.2. Threshold Current Density",
+      "level": 4,
+      "label_page": 127,
+      "src_page": null,
+      "page": 126
+    },
+    {
+      "title": "3.3. SEMICONDUCTOR LASER CAVITY STRUCTURES: PHOTON CONFINEMENT",
+      "level": 2,
+      "label_page": 129,
+      "src_page": null,
+      "page": 128
+    },
+    {
+      "title": "3.3.1. Edge-Emitting Laser Cavity",
+      "level": 3,
+      "label_page": 130,
+      "src_page": null,
+      "page": 129
+    },
+    {
+      "title": "3.3.2. Vertical Cavity Surface-Emitting Laser and Photonic Crystal Laser Cavity",
+      "level": 3,
+      "label_page": 132,
+      "src_page": null,
+      "page": 131
+    },
+    {
+      "title": "3.4.QUANTUM WELL LASERS",
+      "level": 2,
+      "label_page": 136,
+      "src_page": null,
+      "page": 135
+    },
+    {
+      "title": "3.3.3. Microdisk Laser Cavity",
+      "level": 3,
+      "label_page": 136,
+      "src_page": null,
+      "page": 135
+    },
+    {
+      "title": "3.3.4. Nanowire Single-Crystal Laser Cavity",
+      "level": 3,
+      "label_page": 136,
+      "src_page": null,
+      "page": 135
+    },
+    {
+      "title": "3.4.1. Quantum Well Fabrication Technologies",
+      "level": 3,
+      "label_page": 137,
+      "src_page": null,
+      "page": 136
+    },
+    {
+      "title": "3.4.1.1. Molecular-Beam Epitaxy",
+      "level": 4,
+      "label_page": 137,
+      "src_page": null,
+      "page": 136
+    },
+    {
+      "title": "3.4.1.2. Metal-Organic Chemical Vapor Deposition",
+      "level": 4,
+      "label_page": 138,
+      "src_page": null,
+      "page": 137
+    },
+    {
+      "title": "3.4.2. Semiconductor Lasers Based on Quantum Wells",
+      "level": 3,
+      "label_page": 139,
+      "src_page": null,
+      "page": 138
+    },
+    {
+      "title": "3.4.2.1. Quantum Well Lasers",
+      "level": 4,
+      "label_page": 139,
+      "src_page": null,
+      "page": 138
+    },
+    {
+      "title": "3.4.2.2. Quantum Cascade Lasers",
+      "level": 4,
+      "label_page": 140,
+      "src_page": null,
+      "page": 139
+    },
+    {
+      "title": "3.5. QUANTUM WIRE LASERS",
+      "level": 2,
+      "label_page": 141,
+      "src_page": null,
+      "page": 140
+    },
+    {
+      "title": "3.5.1. Quantum Wire Fabrication Technologies",
+      "level": 3,
+      "label_page": 142,
+      "src_page": null,
+      "page": 141
+    },
+    {
+      "title": "3.5.1.1. Nanoscale Lithography",
+      "level": 4,
+      "label_page": 142,
+      "src_page": null,
+      "page": 141
+    },
+    {
+      "title": "3.5.1.2. Self-organization",
+      "level": 4,
+      "label_page": 143,
+      "src_page": null,
+      "page": 142
+    },
+    {
+      "title": "3.5.1.3. Selective Growth on Prepatterned Substrates",
+      "level": 4,
+      "label_page": 145,
+      "src_page": null,
+      "page": 144
+    },
+    {
+      "title": "3.5.1.4. Chemical (Bottom-up) Synthesis",
+      "level": 4,
+      "label_page": 147,
+      "src_page": null,
+      "page": 146
+    },
+    {
+      "title": "3.5.2. Semiconductor Lasers Based on Quantum Wires",
+      "level": 3,
+      "label_page": 148,
+      "src_page": null,
+      "page": 147
+    },
+    {
+      "title": "3.5.2.1. Lasers Based on Lithographically Defined Quantum Wires",
+      "level": 4,
+      "label_page": 148,
+      "src_page": null,
+      "page": 147
+    },
+    {
+      "title": "3.5.2.2. Lasers Based on Self-organized Quantum Wires",
+      "level": 4,
+      "label_page": 150,
+      "src_page": null,
+      "page": 149
+    },
+    {
+      "title": "3.5.2.3 . Lasers Based on Selective Grown Quantum Wires",
+      "level": 4,
+      "label_page": 154,
+      "src_page": null,
+      "page": 153
+    },
+    {
+      "title": "3.5.2.4. Lasers Based on Chemically Synthesized Crystalline Quantum Wires",
+      "level": 4,
+      "label_page": 159,
+      "src_page": null,
+      "page": 158
+    },
+    {
+      "title": "3.6. QUANTUM DOT LASERS",
+      "level": 2,
+      "label_page": 160,
+      "src_page": null,
+      "page": 159
+    },
+    {
+      "title": "3.6.1. Quantum Dot Fabrication Technologies",
+      "level": 3,
+      "label_page": 160,
+      "src_page": null,
+      "page": 159
+    },
+    {
+      "title": "3.6.1.1. Nanoscale Lithography",
+      "level": 4,
+      "label_page": 161,
+      "src_page": null,
+      "page": 160
+    },
+    {
+      "title": "3.6.1.2. Self-organization",
+      "level": 4,
+      "label_page": 161,
+      "src_page": null,
+      "page": 160
+    },
+    {
+      "title": "3.6.1.3. Chemical Synthesis",
+      "level": 4,
+      "label_page": 163,
+      "src_page": null,
+      "page": 162
+    },
+    {
+      "title": "3.6.2. Semiconductor Lasers Based on Quantum Dots",
+      "level": 3,
+      "label_page": 164,
+      "src_page": null,
+      "page": 163
+    },
+    {
+      "title": "3.6.2.1. Lasers Based on Lithographically Defined Quantum Dots",
+      "level": 4,
+      "label_page": 164,
+      "src_page": null,
+      "page": 163
+    },
+    {
+      "title": "3.6.2.2. Lasers Based on Self-organized Quantum Dots",
+      "level": 4,
+      "label_page": 164,
+      "src_page": null,
+      "page": 163
+    },
+    {
+      "title": "3.6.2.3. Lasers Based on Chemically Synthesized Quantum Dots",
+      "level": 4,
+      "label_page": 166,
+      "src_page": null,
+      "page": 165
+    },
+    {
+      "title": "3.7. PERSPECTIVES",
+      "level": 2,
+      "label_page": 167,
+      "src_page": null,
+      "page": 166
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 167,
+      "src_page": null,
+      "page": 166
+    },
+    {
+      "title": "4 Silicon Nanocrystal Nonvolatile Memory",
+      "level": 1,
+      "label_page": 177,
+      "src_page": null,
+      "page": 176
+    },
+    {
+      "title": "4.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 177,
+      "src_page": null,
+      "page": 176
+    },
+    {
+      "title": "4.2. NANOCRYSTAL MEMORY DEVICE PHYSICS",
+      "level": 2,
+      "label_page": 180,
+      "src_page": null,
+      "page": 179
+    },
+    {
+      "title": "4.3. NANOCRYSTAL ENGINEERING",
+      "level": 2,
+      "label_page": 187,
+      "src_page": null,
+      "page": 186
+    },
+    {
+      "title": "4.4. NVM BITCELL CHARACTERISTICS",
+      "level": 2,
+      "label_page": 191,
+      "src_page": null,
+      "page": 190
+    },
+    {
+      "title": "4.5.MEMORY ARRAY FABRICATION ANDCHARACTERIZATION",
+      "level": 2,
+      "label_page": 197,
+      "src_page": null,
+      "page": 196
+    },
+    {
+      "title": "4.6. SUMMARY",
+      "level": 2,
+      "label_page": 201,
+      "src_page": null,
+      "page": 200
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 202,
+      "src_page": null,
+      "page": 201
+    },
+    {
+      "title": "5 Novel Dielectric Materials for Future Transistor Generations",
+      "level": 1,
+      "label_page": 204,
+      "src_page": null,
+      "page": 203
+    },
+    {
+      "title": "5.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 204,
+      "src_page": null,
+      "page": 203
+    },
+    {
+      "title": "5.2.WHY k VALUES OF HIGH-k MATERIALS ARE HIGH",
+      "level": 2,
+      "label_page": 205,
+      "src_page": null,
+      "page": 204
+    },
+    {
+      "title": "5.3. CHOICE OF MATERIALS",
+      "level": 2,
+      "label_page": 210,
+      "src_page": null,
+      "page": 209
+    },
+    {
+      "title": "5.4. EFFECTS OF ELECTRON TRAPPING",
+      "level": 2,
+      "label_page": 211,
+      "src_page": null,
+      "page": 210
+    },
+    {
+      "title": "5.5. STRUCTURAL PROPERTIES OF GATE STACK AND MOBILITY DEGRADATION",
+      "level": 2,
+      "label_page": 218,
+      "src_page": null,
+      "page": 217
+    },
+    {
+      "title": "5.6 . CONCLUSION",
+      "level": 2,
+      "label_page": 225,
+      "src_page": null,
+      "page": 224
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 225,
+      "src_page": null,
+      "page": 224
+    },
+    {
+      "title": "6 Scanning Force Microscopies for Imaging and Characterization of Nanastructured Materials",
+      "level": 1,
+      "label_page": 228,
+      "src_page": null,
+      "page": 227
+    },
+    {
+      "title": "6.1.INTRODUCTION",
+      "level": 2,
+      "label_page": 228,
+      "src_page": null,
+      "page": 227
+    },
+    {
+      "title": "6.2. SCANNING PROBE MICROSCOPY",
+      "level": 2,
+      "label_page": 229,
+      "src_page": null,
+      "page": 228
+    },
+    {
+      "title": "1. The very end of the tip apex must be atomically sharp",
+      "level": 3,
+      "label_page": 230,
+      "src_page": null,
+      "page": 229
+    },
+    {
+      "title": "2. The tip-sample interaction used for sensing must rapidly decrease with increasing separation distance",
+      "level": 3,
+      "label_page": 231,
+      "src_page": null,
+      "page": 230
+    },
+    {
+      "title": "3. The interaction must change by an amount easily measurable during scanning of the tip above or on the sample surface",
+      "level": 3,
+      "label_page": 231,
+      "src_page": null,
+      "page": 230
+    },
+    {
+      "title": "6.3. MODES OF SPM OPERATION",
+      "level": 2,
+      "label_page": 232,
+      "src_page": null,
+      "page": 231
+    },
+    {
+      "title": "4. For efficient performance of the feedback loop, the dependence of the interaction on the distance should be monotonic, at least within a certain range",
+      "level": 3,
+      "label_page": 232,
+      "src_page": null,
+      "page": 231
+    },
+    {
+      "title": "6.4. SCANNING TUNNELING MICROSCOPY",
+      "level": 2,
+      "label_page": 233,
+      "src_page": null,
+      "page": 232
+    },
+    {
+      "title": "6.4.1. Tunneling Effect",
+      "level": 3,
+      "label_page": 233,
+      "src_page": null,
+      "page": 232
+    },
+    {
+      "title": "6.4.2. Examples of STM Imaging",
+      "level": 3,
+      "label_page": 235,
+      "src_page": null,
+      "page": 234
+    },
+    {
+      "title": "6.5. ATOMIC FORCE MICROSCOPY",
+      "level": 2,
+      "label_page": 236,
+      "src_page": null,
+      "page": 235
+    },
+    {
+      "title": "6.5.1. Contact AFM",
+      "level": 3,
+      "label_page": 237,
+      "src_page": null,
+      "page": 236
+    },
+    {
+      "title": "6.5.2. Dynamic Force Microscopy",
+      "level": 3,
+      "label_page": 238,
+      "src_page": null,
+      "page": 237
+    },
+    {
+      "title": "6.5.3. Detection of the Cantilever Vibrations",
+      "level": 3,
+      "label_page": 239,
+      "src_page": null,
+      "page": 238
+    },
+    {
+      "title": "6.5.4. Tip-Surface Interaction of a Vibrating Cantilever",
+      "level": 3,
+      "label_page": 241,
+      "src_page": null,
+      "page": 240
+    },
+    {
+      "title": "6.5.5. Tip-Surface Interaction Forces",
+      "level": 3,
+      "label_page": 245,
+      "src_page": null,
+      "page": 244
+    },
+    {
+      "title": "6.5.6. Dynamic Force Microscopy f or Ionic Insulator Surfaces",
+      "level": 3,
+      "label_page": 246,
+      "src_page": null,
+      "page": 245
+    },
+    {
+      "title": "6.5.7. Dynamic Force Microscopy of AIII-BV Semiconductor Surfaces",
+      "level": 3,
+      "label_page": 248,
+      "src_page": null,
+      "page": 247
+    },
+    {
+      "title": "6.5.8. Chemical Sensing with DFM",
+      "level": 3,
+      "label_page": 249,
+      "src_page": null,
+      "page": 248
+    },
+    {
+      "title": "6.6. KELVIN PROBE FORCE MICROSCOPY",
+      "level": 2,
+      "label_page": 252,
+      "src_page": null,
+      "page": 251
+    },
+    {
+      "title": "6.7. CONCLUSIONS",
+      "level": 2,
+      "label_page": 258,
+      "src_page": null,
+      "page": 257
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 259,
+      "src_page": null,
+      "page": 258
+    },
+    {
+      "title": "7 Simulation of Nano-CMOS Devices: From Atoms to Architecture",
+      "level": 1,
+      "label_page": 262,
+      "src_page": null,
+      "page": 261
+    },
+    {
+      "title": "7.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 262,
+      "src_page": null,
+      "page": 261
+    },
+    {
+      "title": "7.2. UNDERSTANDING REQUIRES NUMERICAL SIMULATION",
+      "level": 2,
+      "label_page": 265,
+      "src_page": null,
+      "page": 264
+    },
+    {
+      "title": "7.3. SOURCES OF INTRINSIC PARAMETER FLUCTUATIONS",
+      "level": 2,
+      "label_page": 265,
+      "src_page": null,
+      "page": 264
+    },
+    {
+      "title": "7.3.1. Random Discrete Dopants",
+      "level": 3,
+      "label_page": 265,
+      "src_page": null,
+      "page": 264
+    },
+    {
+      "title": "7.3.2. Line-Edge Roughness",
+      "level": 3,
+      "label_page": 270,
+      "src_page": null,
+      "page": 269
+    },
+    {
+      "title": "7.3.3. Oxide Thickness Fluctuations",
+      "level": 3,
+      "label_page": 273,
+      "src_page": null,
+      "page": 272
+    },
+    {
+      "title": "7.4. METHODOLOGY",
+      "level": 2,
+      "label_page": 275,
+      "src_page": null,
+      "page": 274
+    },
+    {
+      "title": "7.4.1. Density Gradient in Drift-Diffusion Simulations",
+      "level": 3,
+      "label_page": 276,
+      "src_page": null,
+      "page": 275
+    },
+    {
+      "title": "7.4.2. Boundary Conditions for Density Gradient",
+      "level": 3,
+      "label_page": 279,
+      "src_page": null,
+      "page": 278
+    },
+    {
+      "title": "7.4.2.1 . Dirichlet Boundary Conditions",
+      "level": 4,
+      "label_page": 279,
+      "src_page": null,
+      "page": 278
+    },
+    {
+      "title": "7.4.2.2 . Neumann Boundary Conditions",
+      "level": 4,
+      "label_page": 280,
+      "src_page": null,
+      "page": 279
+    },
+    {
+      "title": "7.4.2.3. Si/SiO2 Interface Boundary Conditions",
+      "level": 4,
+      "label_page": 280,
+      "src_page": null,
+      "page": 279
+    },
+    {
+      "title": "7.5. PROBLEMS IN CLASSICAL SIMULATIONS",
+      "level": 2,
+      "label_page": 281,
+      "src_page": null,
+      "page": 280
+    },
+    {
+      "title": "7.5.1. Charge Localization",
+      "level": 3,
+      "label_page": 282,
+      "src_page": null,
+      "page": 281
+    },
+    {
+      "title": "7.5.2. \"Atomistic\" Resistor Study",
+      "level": 3,
+      "label_page": 284,
+      "src_page": null,
+      "page": 283
+    },
+    {
+      "title": "7.5.3. Quantum Corrections",
+      "level": 3,
+      "label_page": 285,
+      "src_page": null,
+      "page": 284
+    },
+    {
+      "title": "7.5.4. Mesh Sensitivity",
+      "level": 3,
+      "label_page": 286,
+      "src_page": null,
+      "page": 285
+    },
+    {
+      "title": "7.5.5. DG Corrections for Holes",
+      "level": 3,
+      "label_page": 287,
+      "src_page": null,
+      "page": 286
+    },
+    {
+      "title": "7.6.AB INITIO COULOMB SCATTERING IN MONTE CARLO SIMULATIONS",
+      "level": 2,
+      "label_page": 288,
+      "src_page": null,
+      "page": 287
+    },
+    {
+      "title": "7.6.1. Simulation Methodology",
+      "level": 3,
+      "label_page": 290,
+      "src_page": null,
+      "page": 289
+    },
+    {
+      "title": "7.6.2. Percentage Change in Current",
+      "level": 3,
+      "label_page": 290,
+      "src_page": null,
+      "page": 289
+    },
+    {
+      "title": "7.6.2 .1. Device 3",
+      "level": 4,
+      "label_page": 292,
+      "src_page": null,
+      "page": 291
+    },
+    {
+      "title": "7.6.2.2. Device 5",
+      "level": 4,
+      "label_page": 293,
+      "src_page": null,
+      "page": 292
+    },
+    {
+      "title": "7.6.3. Conclusions on Ab Initio Coulomb Scattering",
+      "level": 3,
+      "label_page": 295,
+      "src_page": null,
+      "page": 294
+    },
+    {
+      "title": "7.6.2.3. Device 11",
+      "level": 4,
+      "label_page": 295,
+      "src_page": null,
+      "page": 294
+    },
+    {
+      "title": "7.7. IMPACT OF INTRINSIC PARAMETER FLUCTUATION ON CIRCUITS AND SYSTEMS",
+      "level": 2,
+      "label_page": 297,
+      "src_page": null,
+      "page": 296
+    },
+    {
+      "title": "7.7.1. Statistical Compact Modeling",
+      "level": 3,
+      "label_page": 298,
+      "src_page": null,
+      "page": 297
+    },
+    {
+      "title": "7.7.2. Extraction Results",
+      "level": 3,
+      "label_page": 299,
+      "src_page": null,
+      "page": 298
+    },
+    {
+      "title": "7.7.3. Impact of Intrinsic Parameter Fluctuation on 6-T SRAM",
+      "level": 3,
+      "label_page": 301,
+      "src_page": null,
+      "page": 300
+    },
+    {
+      "title": "7.8.CONCLUSIONS",
+      "level": 2,
+      "label_page": 306,
+      "src_page": null,
+      "page": 305
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 306,
+      "src_page": null,
+      "page": 305
+    },
+    {
+      "title": "7.7.4. Conclusions on Fluctuation in Circuits and Systems",
+      "level": 3,
+      "label_page": 306,
+      "src_page": null,
+      "page": 305
+    },
+    {
+      "title": "8 Lattice Polarons and Switching in Molecular Nanowires and Quantum Dots",
+      "level": 1,
+      "label_page": 309,
+      "src_page": null,
+      "page": 308
+    },
+    {
+      "title": "8.1. INTRODUCTION",
+      "level": 2,
+      "label_page": 309,
+      "src_page": null,
+      "page": 308
+    },
+    {
+      "title": "8.2. STRONG- AND WEAK-COUPLING CONTINUOUS POLARONS",
+      "level": 2,
+      "label_page": 315,
+      "src_page": null,
+      "page": 314
+    },
+    {
+      "title": "8.2.1. Variational Approach",
+      "level": 3,
+      "label_page": 315,
+      "src_page": null,
+      "page": 314
+    },
+    {
+      "title": "8.2.2. Effective Mass of a Continuous Strong-Coupling Polaron",
+      "level": 3,
+      "label_page": 319,
+      "src_page": null,
+      "page": 318
+    },
+    {
+      "title": "8.2.3. Weak-Coupling (Fröhlich) Polaron",
+      "level": 3,
+      "label_page": 321,
+      "src_page": null,
+      "page": 320
+    },
+    {
+      "title": "8.3. SMALL (LATIICE) POLARON",
+      "level": 2,
+      "label_page": 325,
+      "src_page": null,
+      "page": 324
+    },
+    {
+      "title": "8.3.1. Holstein Model",
+      "level": 3,
+      "label_page": 325,
+      "src_page": null,
+      "page": 324
+    },
+    {
+      "title": "8.3.2. Nonadiabatic Small Polaron",
+      "level": 3,
+      "label_page": 327,
+      "src_page": null,
+      "page": 326
+    },
+    {
+      "title": "8.3.3. Adiabatic Small Polaron",
+      "level": 3,
+      "label_page": 329,
+      "src_page": null,
+      "page": 328
+    },
+    {
+      "title": "8.3.4. Electron-phonon and Coulomb Interactions in Wannier Representation",
+      "level": 3,
+      "label_page": 330,
+      "src_page": null,
+      "page": 329
+    },
+    {
+      "title": "8.3.5. Polaron Band",
+      "level": 3,
+      "label_page": 333,
+      "src_page": null,
+      "page": 332
+    },
+    {
+      "title": "8.3.6. From Continuous to Small Holstein and Small Fröhlich Polarons: QMC Simulation",
+      "level": 3,
+      "label_page": 335,
+      "src_page": null,
+      "page": 334
+    },
+    {
+      "title": "8.4. ATTRACTIVE CORRELATIONS OF SMALL POLARONS",
+      "level": 2,
+      "label_page": 339,
+      "src_page": null,
+      "page": 338
+    },
+    {
+      "title": "8.5. MOLECULAR SWITCHING: NEGATIVE-U HUBBARD MODEL",
+      "level": 2,
+      "label_page": 342,
+      "src_page": null,
+      "page": 341
+    },
+    {
+      "title": "8.5.1. Steady Current Through MQDs",
+      "level": 3,
+      "label_page": 343,
+      "src_page": null,
+      "page": 342
+    },
+    {
+      "title": "8.5.2. MQD Green's Function and Rate Equation",
+      "level": 3,
+      "label_page": 344,
+      "src_page": null,
+      "page": 343
+    },
+    {
+      "title": "8.5.3. Switching Effect",
+      "level": 3,
+      "label_page": 346,
+      "src_page": null,
+      "page": 345
+    },
+    {
+      "title": "8.6. POLARONIC SWITCHING",
+      "level": 2,
+      "label_page": 349,
+      "src_page": null,
+      "page": 348
+    },
+    {
+      "title": "8.6.1. MQD Density of States: Correlation and Phonon Side Bands",
+      "level": 3,
+      "label_page": 349,
+      "src_page": null,
+      "page": 348
+    },
+    {
+      "title": "8.6.2. Nonlinear Rate Equation and Switching",
+      "level": 3,
+      "label_page": 352,
+      "src_page": null,
+      "page": 351
+    },
+    {
+      "title": "8.7. CONCLUSION",
+      "level": 2,
+      "label_page": 355,
+      "src_page": null,
+      "page": 354
+    },
+    {
+      "title": "REFERENCES",
+      "level": 2,
+      "label_page": 357,
+      "src_page": null,
+      "page": 356
+    },
+    {
+      "title": "Index",
+      "level": 1,
+      "label_page": 361,
+      "src_page": null,
+      "page": 360
+    }
+  ],
+  "generator": "textbook_kb"
+}

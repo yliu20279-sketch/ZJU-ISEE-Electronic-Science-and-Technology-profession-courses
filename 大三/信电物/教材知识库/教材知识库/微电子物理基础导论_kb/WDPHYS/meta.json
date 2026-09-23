@@ -1,0 +1,476 @@
+{
+  "book": "微电子物理基础导论",
+  "code": "WDPHYS",
+  "source_pdf": "C:/Users/puppy/QSYNC/浙大/课程/信息电子学院物理基础/2026-2027/13785063.pdf",
+  "stats": {
+    "chunks": 290,
+    "sections": 33,
+    "chars": 348484,
+    "formulas": 1073,
+    "figures": 195,
+    "pages": [
+      1,
+      247
+    ]
+  },
+  "toc": [
+    {
+      "title": "第1章偏微分方程概述",
+      "level": 1,
+      "page": 7,
+      "label_page": 8,
+      "src_page": 7,
+      "fs_ratio": 1.34
+    },
+    {
+      "title": "1.2一阶偏微分方程",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 8
+    },
+    {
+      "title": "第2章波动方程",
+      "level": 1,
+      "page": 14,
+      "label_page": 15,
+      "src_page": 14,
+      "fs_ratio": 1.55
+    },
+    {
+      "title": "2.1一维波动方程",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 14
+    },
+    {
+      "title": "2.2初值问题的达朗贝尔解",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 18
+    },
+    {
+      "title": "2.3傅里叶变换及其基本性质",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 25
+    },
+    {
+      "title": "2.4分离变量法",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 28
+    },
+    {
+      "title": "第3章热传导方程",
+      "level": 1,
+      "page": 51,
+      "label_page": 52,
+      "src_page": 51,
+      "fs_ratio": 1.43
+    },
+    {
+      "title": "3.1热传导方程及其定解问题",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 51
+    },
+    {
+      "title": "3.2混合问题的分离变量法",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 55
+    },
+    {
+      "title": "3.3柯西问题",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 57
+    },
+    {
+      "title": "3.4解的唯一性和稳定性",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 60
+    },
+    {
+      "title": "第4章调和方程",
+      "level": 1,
+      "page": 67,
+      "label_page": 68,
+      "src_page": 67,
+      "fs_ratio": 1.43
+    },
+    {
+      "title": "4.1调和方程及其定解问题",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 67
+    },
+    {
+      "title": "4.2格林公式及其应用",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 71
+    },
+    {
+      "title": "4.3格林函数及其应用",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 78
+    },
+    {
+      "title": "4.4调和函数的性质",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 87
+    },
+    {
+      "title": "第5章 量子力学绪论",
+      "level": 1,
+      "page": 100,
+      "label_page": 101,
+      "src_page": 100,
+      "fs_ratio": 1.41
+    },
+    {
+      "title": "第2篇量子力学",
+      "label_page": null,
+      "level": 1,
+      "src_page": 4,
+      "page": 100
+    },
+    {
+      "title": "5.1经典物理学的局限性",
+      "label_page": null,
+      "level": 2,
+      "src_page": 4,
+      "page": 100
+    },
+    {
+      "title": "5.3原子结构的玻尔理论",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 106
+    },
+    {
+      "title": "5.4德布罗意波",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 107
+    },
+    {
+      "title": "第6章 薛定谔方程及应用",
+      "label_page": null,
+      "level": 1,
+      "src_page": null,
+      "page": 111
+    },
+    {
+      "title": "6.1单粒子的波函数",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 111
+    },
+    {
+      "title": "6.2态叠加原理",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 113
+    },
+    {
+      "title": "6.5定态薛定方程",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 120
+    },
+    {
+      "title": "6.6一维无限深势阱",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 122
+    },
+    {
+      "title": "6.7线性谐振子",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 124
+    },
+    {
+      "title": "第7章 氢原子",
+      "label_page": null,
+      "level": 1,
+      "src_page": null,
+      "page": 134
+    },
+    {
+      "title": "7.1中心势场中的粒子",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 134
+    },
+    {
+      "title": "7.2氢原子",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 139
+    },
+    {
+      "title": "7.3能级和本征函数",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 143
+    },
+    {
+      "title": "7.4量子态的大小和形状",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 145
+    },
+    {
+      "title": "7.5辐射跃迁",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 147
+    },
+    {
+      "title": "第8章 量子力学中的力学量",
+      "label_page": null,
+      "level": 1,
+      "src_page": null,
+      "page": 150
+    },
+    {
+      "title": "8.1表示力学量的算符",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 150
+    },
+    {
+      "title": "8.2动量算符和角动量算符",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 152
+    },
+    {
+      "title": "8.3厄米算符本征函数的正交性",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 157
+    },
+    {
+      "title": "8.4算符与力学量的关系",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 160
+    },
+    {
+      "title": "8.6力学量平均值随时间的变化",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 168
+    },
+    {
+      "title": "第3篇热力学与统计物理",
+      "label_page": null,
+      "level": 1,
+      "src_page": 5,
+      "page": 172
+    },
+    {
+      "title": "第9章 热力学基本理论和状态量",
+      "label_page": null,
+      "level": 1,
+      "src_page": null,
+      "page": 172
+    },
+    {
+      "title": "9.1系统物相和状态量",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 173
+    },
+    {
+      "title": "9.2平衡态和温度",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 174
+    },
+    {
+      "title": "9.4压强功和化学势",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 181
+    },
+    {
+      "title": "9.5热和比热容",
+      "label_page": null,
+      "level": 2,
+      "src_page": 5,
+      "page": 186
+    },
+    {
+      "title": "第10章热力学定律",
+      "level": 1,
+      "page": 191,
+      "label_page": 192,
+      "src_page": 191,
+      "fs_ratio": 1.36
+    },
+    {
+      "title": "10.1热力学第一定律",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 191
+    },
+    {
+      "title": "10.2理想气体的内能",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 193
+    },
+    {
+      "title": "10.3绝热过程与卡诺循环",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 196
+    },
+    {
+      "title": "10.4热力学第二定律",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 200
+    },
+    {
+      "title": "10.5克劳修斯不等式",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 205
+    },
+    {
+      "title": "第11章热动平衡判据",
+      "level": 1,
+      "page": 212,
+      "label_page": 213,
+      "src_page": 212,
+      "fs_ratio": 1.32
+    },
+    {
+      "title": "11.1熵判据",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 212
+    },
+    {
+      "title": "11.3吉布斯函数和吉布斯函数判据",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 213
+    },
+    {
+      "title": "11.4热动平衡条件和平衡的稳定性条件",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 214
+    },
+    {
+      "title": "第12章玻尔兹曼统计分布",
+      "level": 1,
+      "page": 217,
+      "label_page": 218,
+      "src_page": 217,
+      "fs_ratio": 1.43
+    },
+    {
+      "title": "12.1粒子运动状态的描述",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 217
+    },
+    {
+      "title": "12.2玻尔兹曼统计分布",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 222
+    },
+    {
+      "title": "12.3热力学量的统计意义",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 227
+    },
+    {
+      "title": "第13章量子统计学",
+      "level": 1,
+      "page": 233,
+      "label_page": 234,
+      "src_page": 233,
+      "fs_ratio": 1.39
+    },
+    {
+      "title": "13.1费米-狄拉克分布和玻色-爱因斯坦分布",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 233
+    },
+    {
+      "title": "13.2金属中的自由电子气",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 240
+    },
+    {
+      "title": "参考文献",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 245
+    }
+  ],
+  "generator": "textbook_kb"
+}

@@ -1,0 +1,110 @@
+{
+  "book": "Device Electronics for Integrated Circuits",
+  "code": "DEVIC",
+  "source_pdf": "C:/Users/puppy/QSYNC/浙大/课程/Microelectronics devices and circuits/MITLectureNotes-MicroelectronicDevices/TextBooks/Device Electronics for Integrated Circuits, 3rd Edition.pdf",
+  "stats": {
+    "chunks": 1336,
+    "sections": 17,
+    "chars": 1504441,
+    "formulas": 647,
+    "figures": 2,
+    "pages": [
+      1,
+      270
+    ]
+  },
+  "toc": [
+    {
+      "title": "Front Cover",
+      "level": 1,
+      "label_page": 1,
+      "src_page": null,
+      "page": 0
+    },
+    {
+      "title": "Table of Contents",
+      "level": 1,
+      "label_page": 2,
+      "src_page": null,
+      "page": 1
+    },
+    {
+      "title": "Chapter 1 Semiconductor Electronics",
+      "level": 1,
+      "label_page": 6,
+      "src_page": null,
+      "page": 5
+    },
+    {
+      "title": "Chapter 2 Silicon Technology",
+      "level": 1,
+      "label_page": 32,
+      "src_page": null,
+      "page": 31
+    },
+    {
+      "title": "Chapter 3 Metal-Semiconductor Contacts",
+      "level": 1,
+      "label_page": 74,
+      "src_page": null,
+      "page": 73
+    },
+    {
+      "title": "Chapter 4 pn Junctions",
+      "level": 1,
+      "label_page": 92,
+      "src_page": null,
+      "page": 91
+    },
+    {
+      "title": "Chapter 5 Currents in pn Junctions",
+      "level": 1,
+      "label_page": 118,
+      "src_page": null,
+      "page": 117
+    },
+    {
+      "title": "Chapter 6 Bipolar Transistors I: Basic Properties",
+      "level": 1,
+      "label_page": 144,
+      "src_page": null,
+      "page": 143
+    },
+    {
+      "title": "Chapter 7 Bipolar Transistors II: Limitations and Models",
+      "level": 1,
+      "label_page": 167,
+      "src_page": null,
+      "page": 166
+    },
+    {
+      "title": "Chapter 8 Properties of The Metal-Oxide-Silicon System",
+      "level": 1,
+      "label_page": 195,
+      "src_page": null,
+      "page": 194
+    },
+    {
+      "title": "Chapter 9 MOS Field-Effect Transistors I: Physical Effects and Models",
+      "level": 1,
+      "label_page": 218,
+      "src_page": null,
+      "page": 217
+    },
+    {
+      "title": "Chapter 10 MOS Field-Effect Transistors II: High-Speed Effects",
+      "level": 1,
+      "label_page": 246,
+      "src_page": null,
+      "page": 245
+    },
+    {
+      "title": "Answers to Selected Problems",
+      "level": 1,
+      "label_page": 263,
+      "src_page": null,
+      "page": 262
+    }
+  ],
+  "generator": "textbook_kb"
+}

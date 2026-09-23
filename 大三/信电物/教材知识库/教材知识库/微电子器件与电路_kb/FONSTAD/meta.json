@@ -1,0 +1,1818 @@
+{
+  "book": "Microelectronic Devices and Circuits",
+  "code": "FONSTAD",
+  "source_pdf": "C:/Users/puppy/QSYNC/浙大/课程/Microelectronics devices and circuits/MITLectureNotes-MicroelectronicDevices/TextBooks/Microelectronic Devices and Circuits - Fonstad.pdf",
+  "stats": {
+    "chunks": 1251,
+    "sections": 37,
+    "chars": 1528581,
+    "formulas": 712,
+    "figures": 221,
+    "pages": [
+      1,
+      698
+    ]
+  },
+  "toc": [
+    {
+      "title": "Contents",
+      "level": 1,
+      "label_page": 3,
+      "src_page": null,
+      "page": 2
+    },
+    {
+      "title": "Preface",
+      "level": 1,
+      "label_page": 9,
+      "src_page": null,
+      "page": 8
+    },
+    {
+      "title": "1 Modeling",
+      "level": 1,
+      "label_page": 13,
+      "src_page": null,
+      "page": 12
+    },
+    {
+      "title": "1.1 General Comments",
+      "level": 2,
+      "label_page": 13,
+      "src_page": null,
+      "page": 12
+    },
+    {
+      "title": "1.2 Empirical Device Models",
+      "level": 2,
+      "label_page": 15,
+      "src_page": null,
+      "page": 14
+    },
+    {
+      "title": "1.3 Why Semiconductors? Why Transistors",
+      "level": 2,
+      "label_page": 16,
+      "src_page": null,
+      "page": 15
+    },
+    {
+      "title": "2 Uniform Semiconductors in Equilibrium",
+      "level": 1,
+      "label_page": 19,
+      "src_page": null,
+      "page": 18
+    },
+    {
+      "title": "2.1 Thermal Equilibrium",
+      "level": 2,
+      "label_page": 19,
+      "src_page": null,
+      "page": 18
+    },
+    {
+      "title": "2.2 Intrinsic Silicon",
+      "level": 2,
+      "label_page": 21,
+      "src_page": null,
+      "page": 20
+    },
+    {
+      "title": "2.3 Extrinsic Silicon",
+      "level": 2,
+      "label_page": 26,
+      "src_page": null,
+      "page": 25
+    },
+    {
+      "title": "2.3.1 Donors and Acceptors",
+      "level": 3,
+      "label_page": 26,
+      "src_page": null,
+      "page": 25
+    },
+    {
+      "title": "2.3.2 Detailed Balance",
+      "level": 3,
+      "label_page": 29,
+      "src_page": null,
+      "page": 28
+    },
+    {
+      "title": "2.3.3 Equilibrium Carrier Concentration",
+      "level": 3,
+      "label_page": 33,
+      "src_page": null,
+      "page": 32
+    },
+    {
+      "title": "2.4 Additional Semiconductors",
+      "level": 2,
+      "label_page": 34,
+      "src_page": null,
+      "page": 33
+    },
+    {
+      "title": "2.4.1 Elemental Semiconductors",
+      "level": 3,
+      "label_page": 34,
+      "src_page": null,
+      "page": 33
+    },
+    {
+      "title": "2.4.2 Compound Semiconductors",
+      "level": 3,
+      "label_page": 34,
+      "src_page": null,
+      "page": 33
+    },
+    {
+      "title": "8.4 Summary",
+      "level": 2,
+      "label_page": 35,
+      "src_page": null,
+      "page": 34
+    },
+    {
+      "title": "9 The MOS Capacitor",
+      "level": 1,
+      "label_page": 36,
+      "src_page": null,
+      "page": 35
+    },
+    {
+      "title": "2.5 The Effects of Changing Temperature",
+      "level": 2,
+      "label_page": 36,
+      "src_page": null,
+      "page": 35
+    },
+    {
+      "title": "9.1 The MOS Capacitor in Thermal Equilibrium",
+      "level": 2,
+      "label_page": 36,
+      "src_page": null,
+      "page": 35
+    },
+    {
+      "title": "2.6 Summary",
+      "level": 2,
+      "label_page": 37,
+      "src_page": null,
+      "page": 36
+    },
+    {
+      "title": "9.7 Summary",
+      "level": 2,
+      "label_page": 38,
+      "src_page": null,
+      "page": 37
+    },
+    {
+      "title": "11.3.1 Common-Emitter Stage",
+      "level": 3,
+      "label_page": 41,
+      "src_page": null,
+      "page": 40
+    },
+    {
+      "title": "3 Uniform Excitation of Semiconductors",
+      "level": 1,
+      "label_page": 43,
+      "src_page": null,
+      "page": 42
+    },
+    {
+      "title": "3.1 Uniform Electric Field: Drift",
+      "level": 2,
+      "label_page": 43,
+      "src_page": null,
+      "page": 42
+    },
+    {
+      "title": "3.1.1 Drift Motion and Mobility",
+      "level": 3,
+      "label_page": 43,
+      "src_page": null,
+      "page": 42
+    },
+    {
+      "title": "3.1.2 Drift Current and Conductivity",
+      "level": 3,
+      "label_page": 46,
+      "src_page": null,
+      "page": 45
+    },
+    {
+      "title": "3.2 Uniform Optical Excitation",
+      "level": 2,
+      "label_page": 49,
+      "src_page": null,
+      "page": 48
+    },
+    {
+      "title": "3.1.3 Temperature Variation of Mobilityand Conductivity",
+      "level": 3,
+      "label_page": 49,
+      "src_page": null,
+      "page": 48
+    },
+    {
+      "title": "3.2.1 Minority Carrier Lifetime",
+      "level": 3,
+      "label_page": 50,
+      "src_page": null,
+      "page": 49
+    },
+    {
+      "title": "12.3.4 Input and Output Resistances",
+      "level": 3,
+      "label_page": 51,
+      "src_page": null,
+      "page": 50
+    },
+    {
+      "title": "3.2.2 Population Transients",
+      "level": 3,
+      "label_page": 52,
+      "src_page": null,
+      "page": 51
+    },
+    {
+      "title": "3.2.3 High-Level Injection Populations and Transients",
+      "level": 3,
+      "label_page": 57,
+      "src_page": null,
+      "page": 56
+    },
+    {
+      "title": "14.2.4 Emitter/Source-Follower",
+      "level": 3,
+      "label_page": 59,
+      "src_page": null,
+      "page": 58
+    },
+    {
+      "title": "3.3 Photoconductivity and Photoconductors",
+      "level": 2,
+      "label_page": 60,
+      "src_page": null,
+      "page": 59
+    },
+    {
+      "title": "3.3.1 Basic Concepts",
+      "level": 3,
+      "label_page": 60,
+      "src_page": null,
+      "page": 59
+    },
+    {
+      "title": "14.2.6 Cascode",
+      "level": 3,
+      "label_page": 60,
+      "src_page": null,
+      "page": 59
+    },
+    {
+      "title": "3.3.2 Specific Device Issues",
+      "level": 3,
+      "label_page": 61,
+      "src_page": null,
+      "page": 60
+    },
+    {
+      "title": "15.1.2 Realizing Logic Functions with Inverters",
+      "level": 3,
+      "label_page": 62,
+      "src_page": null,
+      "page": 61
+    },
+    {
+      "title": "15.2.1 Resistor Load",
+      "level": 3,
+      "label_page": 63,
+      "src_page": null,
+      "page": 62
+    },
+    {
+      "title": "3.4 Summary",
+      "level": 2,
+      "label_page": 65,
+      "src_page": null,
+      "page": 64
+    },
+    {
+      "title": "11.4.2 Degenerate-source",
+      "level": 3,
+      "label_page": 72,
+      "src_page": null,
+      "page": 71
+    },
+    {
+      "title": "4 Nonuniform Situations: The Five Basic Equations",
+      "level": 1,
+      "label_page": 73,
+      "src_page": null,
+      "page": 72
+    },
+    {
+      "title": "4.1 Diffusion",
+      "level": 2,
+      "label_page": 73,
+      "src_page": null,
+      "page": 72
+    },
+    {
+      "title": "4.1.1 A Model for Diffusion",
+      "level": 3,
+      "label_page": 74,
+      "src_page": null,
+      "page": 73
+    },
+    {
+      "title": "4.1.2 Diffusion Current Density",
+      "level": 3,
+      "label_page": 75,
+      "src_page": null,
+      "page": 74
+    },
+    {
+      "title": "4.1.3 Other Diffusion Important in Devices",
+      "level": 3,
+      "label_page": 75,
+      "src_page": null,
+      "page": 74
+    },
+    {
+      "title": "4.2 Modeling Nonuniform Situations",
+      "level": 2,
+      "label_page": 76,
+      "src_page": null,
+      "page": 75
+    },
+    {
+      "title": "4.2.1 Total Current Densities",
+      "level": 3,
+      "label_page": 76,
+      "src_page": null,
+      "page": 75
+    },
+    {
+      "title": "4.2.2 The Continuity Equations",
+      "level": 3,
+      "label_page": 77,
+      "src_page": null,
+      "page": 76
+    },
+    {
+      "title": "4.2.3 Gauss's Law",
+      "level": 3,
+      "label_page": 78,
+      "src_page": null,
+      "page": 77
+    },
+    {
+      "title": "4.2.4 The Five Basic Equations",
+      "level": 3,
+      "label_page": 78,
+      "src_page": null,
+      "page": 77
+    },
+    {
+      "title": "4.3 Summary",
+      "level": 2,
+      "label_page": 79,
+      "src_page": null,
+      "page": 78
+    },
+    {
+      "title": "5 Nonuniform Carrier Injection: Flow Problems",
+      "level": 1,
+      "label_page": 83,
+      "src_page": null,
+      "page": 82
+    },
+    {
+      "title": "5.1 Developing the Diffusion Equation",
+      "level": 2,
+      "label_page": 83,
+      "src_page": null,
+      "page": 82
+    },
+    {
+      "title": "5.1.1 Uniformly Doped Extrinsic Material",
+      "level": 3,
+      "label_page": 84,
+      "src_page": null,
+      "page": 83
+    },
+    {
+      "title": "5.1.2 Low-Level Injection",
+      "level": 3,
+      "label_page": 84,
+      "src_page": null,
+      "page": 83
+    },
+    {
+      "title": "5.1.3 Quasineutrality",
+      "level": 3,
+      "label_page": 85,
+      "src_page": null,
+      "page": 84
+    },
+    {
+      "title": "5.1.4 Minority Carriers Flow by Diffusion",
+      "level": 3,
+      "label_page": 87,
+      "src_page": null,
+      "page": 86
+    },
+    {
+      "title": "5.1.5 Time-Dependent Diffusion Equation",
+      "level": 3,
+      "label_page": 88,
+      "src_page": null,
+      "page": 87
+    },
+    {
+      "title": "5.1.6 Quasistatic Diffusion: Flow Problems",
+      "level": 3,
+      "label_page": 88,
+      "src_page": null,
+      "page": 87
+    },
+    {
+      "title": "5.2 Flow Problems",
+      "level": 2,
+      "label_page": 90,
+      "src_page": null,
+      "page": 89
+    },
+    {
+      "title": "5.2.1 Homogeneous Solutions",
+      "level": 3,
+      "label_page": 90,
+      "src_page": null,
+      "page": 89
+    },
+    {
+      "title": "5.2.2 Particular Solutions",
+      "level": 3,
+      "label_page": 92,
+      "src_page": null,
+      "page": 91
+    },
+    {
+      "title": "5.2.3 Boundary Conditions",
+      "level": 3,
+      "label_page": 92,
+      "src_page": null,
+      "page": 91
+    },
+    {
+      "title": "5.2.4 The Total Current",
+      "level": 3,
+      "label_page": 95,
+      "src_page": null,
+      "page": 94
+    },
+    {
+      "title": "5.2.5 Specific Situations",
+      "level": 3,
+      "label_page": 97,
+      "src_page": null,
+      "page": 96
+    },
+    {
+      "title": "12.3.2 Difference and Common Mode Voltage Gains",
+      "level": 3,
+      "label_page": 99,
+      "src_page": null,
+      "page": 98
+    },
+    {
+      "title": "12.3.3 Current Gains",
+      "level": 3,
+      "label_page": 102,
+      "src_page": null,
+      "page": 101
+    },
+    {
+      "title": "5.2.6 The Currents Electric Field and Net Charge",
+      "level": 3,
+      "label_page": 108,
+      "src_page": null,
+      "page": 107
+    },
+    {
+      "title": "5.3 Summary",
+      "level": 2,
+      "label_page": 112,
+      "src_page": null,
+      "page": 111
+    },
+    {
+      "title": "6 Nonuniformly Doped Semiconductors in Thermal Equilibrium",
+      "level": 1,
+      "label_page": 121,
+      "src_page": null,
+      "page": 120
+    },
+    {
+      "title": "6.1 General Description: The Poisson-Boltzmann Equation",
+      "level": 2,
+      "label_page": 122,
+      "src_page": null,
+      "page": 121
+    },
+    {
+      "title": "6.2 Gradual Spatial Variation of Doping",
+      "level": 2,
+      "label_page": 125,
+      "src_page": null,
+      "page": 124
+    },
+    {
+      "title": "6.3 p-n Junction: The Depletion Approximation",
+      "level": 2,
+      "label_page": 127,
+      "src_page": null,
+      "page": 126
+    },
+    {
+      "title": "6.3.1 Abrupt p-n Junction",
+      "level": 3,
+      "label_page": 128,
+      "src_page": null,
+      "page": 127
+    },
+    {
+      "title": "6.3.2 Other p-n Junction Profiles",
+      "level": 3,
+      "label_page": 135,
+      "src_page": null,
+      "page": 134
+    },
+    {
+      "title": "6.4 The Electrostatic Potential around a Circuit",
+      "level": 2,
+      "label_page": 136,
+      "src_page": null,
+      "page": 135
+    },
+    {
+      "title": "6.5 Summary",
+      "level": 2,
+      "label_page": 138,
+      "src_page": null,
+      "page": 137
+    },
+    {
+      "title": "7 Junction Diodes",
+      "level": 1,
+      "label_page": 143,
+      "src_page": null,
+      "page": 142
+    },
+    {
+      "title": "7.1 Applying Voltage to a p-n Junction",
+      "level": 2,
+      "label_page": 143,
+      "src_page": null,
+      "page": 142
+    },
+    {
+      "title": "7.2 Depletion Region Changes",
+      "level": 2,
+      "label_page": 145,
+      "src_page": null,
+      "page": 144
+    },
+    {
+      "title": "7.2.1 Depletion Width Variation with Voltage",
+      "level": 3,
+      "label_page": 146,
+      "src_page": null,
+      "page": 145
+    },
+    {
+      "title": "7.2.2 Depletion Capacitance",
+      "level": 3,
+      "label_page": 146,
+      "src_page": null,
+      "page": 145
+    },
+    {
+      "title": "7.2.3 Applications of the Depletion Capacitance",
+      "level": 3,
+      "label_page": 149,
+      "src_page": null,
+      "page": 148
+    },
+    {
+      "title": "7.3 Current Flow",
+      "level": 2,
+      "label_page": 151,
+      "src_page": null,
+      "page": 150
+    },
+    {
+      "title": "7.3.1 Excess Populations at the Depletion Region Edges",
+      "level": 3,
+      "label_page": 153,
+      "src_page": null,
+      "page": 152
+    },
+    {
+      "title": "7.3.2 Current-Voltage Relationship for an Ideal Diode",
+      "level": 3,
+      "label_page": 156,
+      "src_page": null,
+      "page": 155
+    },
+    {
+      "title": "7.3.3 Limitations to the Simple Model",
+      "level": 3,
+      "label_page": 163,
+      "src_page": null,
+      "page": 162
+    },
+    {
+      "title": "7.3.4 Diffusion Capacitance",
+      "level": 3,
+      "label_page": 166,
+      "src_page": null,
+      "page": 165
+    },
+    {
+      "title": "7.4 Circuit Models for Junction Diodes",
+      "level": 2,
+      "label_page": 169,
+      "src_page": null,
+      "page": 168
+    },
+    {
+      "title": "7.4.1 Large-Signal Models",
+      "level": 3,
+      "label_page": 169,
+      "src_page": null,
+      "page": 168
+    },
+    {
+      "title": "7.4.2 Static Small-Signal Linear Models",
+      "level": 3,
+      "label_page": 174,
+      "src_page": null,
+      "page": 173
+    },
+    {
+      "title": "7.5 Solar Cells and Photodiodes",
+      "level": 2,
+      "label_page": 178,
+      "src_page": null,
+      "page": 177
+    },
+    {
+      "title": "7.5.1 Optical Excitation of p-n Diodes",
+      "level": 3,
+      "label_page": 179,
+      "src_page": null,
+      "page": 178
+    },
+    {
+      "title": "7.5.2 Applications of Illuminated p-n Diodes",
+      "level": 3,
+      "label_page": 181,
+      "src_page": null,
+      "page": 180
+    },
+    {
+      "title": "7.6 Light-Emitting Diodes",
+      "level": 2,
+      "label_page": 185,
+      "src_page": null,
+      "page": 184
+    },
+    {
+      "title": "7.7 Summary",
+      "level": 2,
+      "label_page": 186,
+      "src_page": null,
+      "page": 185
+    },
+    {
+      "title": "8 Bipolar Junction Transistors",
+      "level": 1,
+      "label_page": 197,
+      "src_page": null,
+      "page": 196
+    },
+    {
+      "title": "8.1 One-Dimensional BJTs",
+      "level": 2,
+      "label_page": 199,
+      "src_page": null,
+      "page": 198
+    },
+    {
+      "title": "8.1.1 Superposition",
+      "level": 3,
+      "label_page": 199,
+      "src_page": null,
+      "page": 198
+    },
+    {
+      "title": "8.1.2 The Forward Portion (vbc=0)",
+      "level": 3,
+      "label_page": 200,
+      "src_page": null,
+      "page": 199
+    },
+    {
+      "title": "8.1.3 The Reverse Portion (vbe=0)",
+      "level": 3,
+      "label_page": 204,
+      "src_page": null,
+      "page": 203
+    },
+    {
+      "title": "8.1.4 Full Solution: The Ebers-Moll Model",
+      "level": 3,
+      "label_page": 206,
+      "src_page": null,
+      "page": 205
+    },
+    {
+      "title": "8.1.5 Characteristics and Operating Regions",
+      "level": 3,
+      "label_page": 207,
+      "src_page": null,
+      "page": 206
+    },
+    {
+      "title": "8.1.6 Basic Transistor Design",
+      "level": 3,
+      "label_page": 212,
+      "src_page": null,
+      "page": 211
+    },
+    {
+      "title": "8.1.7 Beyond Ebers-Moll: Limitations of the Model",
+      "level": 3,
+      "label_page": 215,
+      "src_page": null,
+      "page": 214
+    },
+    {
+      "title": "8.2 Circuit Models for Bipolar Junction Transistors",
+      "level": 2,
+      "label_page": 220,
+      "src_page": null,
+      "page": 219
+    },
+    {
+      "title": "8.2.1 Large-Signal Models",
+      "level": 3,
+      "label_page": 220,
+      "src_page": null,
+      "page": 219
+    },
+    {
+      "title": "8.2.2 Static Small-Signal Linear Models",
+      "level": 3,
+      "label_page": 230,
+      "src_page": null,
+      "page": 229
+    },
+    {
+      "title": "8.2.3 Dynamic Small-Signal Transistor Models",
+      "level": 3,
+      "label_page": 236,
+      "src_page": null,
+      "page": 235
+    },
+    {
+      "title": "8.3 Phototransistors",
+      "level": 2,
+      "label_page": 239,
+      "src_page": null,
+      "page": 238
+    },
+    {
+      "title": "9.2 Isolated MOS Capacitor with Applied Voltage",
+      "level": 2,
+      "label_page": 254,
+      "src_page": null,
+      "page": 253
+    },
+    {
+      "title": "9.2.1 Flat-band",
+      "level": 3,
+      "label_page": 255,
+      "src_page": null,
+      "page": 254
+    },
+    {
+      "title": "9.2.2 Accumulation",
+      "level": 3,
+      "label_page": 257,
+      "src_page": null,
+      "page": 256
+    },
+    {
+      "title": "9.2.3 Depletion",
+      "level": 3,
+      "label_page": 258,
+      "src_page": null,
+      "page": 257
+    },
+    {
+      "title": "9.2.4 Threshold and Inversion",
+      "level": 3,
+      "label_page": 259,
+      "src_page": null,
+      "page": 258
+    },
+    {
+      "title": "9.3 Biased MOS Capacitor with Contact to the Channel",
+      "level": 2,
+      "label_page": 261,
+      "src_page": null,
+      "page": 260
+    },
+    {
+      "title": "9.3.1 Direct Contact to the Channel",
+      "level": 3,
+      "label_page": 261,
+      "src_page": null,
+      "page": 260
+    },
+    {
+      "title": "9.4 Capacitance of MOS Capacitors versus Bias",
+      "level": 2,
+      "label_page": 264,
+      "src_page": null,
+      "page": 263
+    },
+    {
+      "title": "9.3.2 Adjacent p-n Junction",
+      "level": 3,
+      "label_page": 264,
+      "src_page": null,
+      "page": 263
+    },
+    {
+      "title": "9.5 Ions and Interface Charges in MOS Structures",
+      "level": 2,
+      "label_page": 269,
+      "src_page": null,
+      "page": 268
+    },
+    {
+      "title": "9.5.1 Interface Charge",
+      "level": 3,
+      "label_page": 269,
+      "src_page": null,
+      "page": 268
+    },
+    {
+      "title": "9.5.2 Oxide Charge",
+      "level": 3,
+      "label_page": 270,
+      "src_page": null,
+      "page": 269
+    },
+    {
+      "title": "9.6 Types of MOS Capacitors",
+      "level": 2,
+      "label_page": 271,
+      "src_page": null,
+      "page": 270
+    },
+    {
+      "title": "9.6.1 n-channel p-type Si",
+      "level": 3,
+      "label_page": 272,
+      "src_page": null,
+      "page": 271
+    },
+    {
+      "title": "9.6.2 p-channel n-type Si",
+      "level": 3,
+      "label_page": 272,
+      "src_page": null,
+      "page": 271
+    },
+    {
+      "title": "10 Field Effect Transistors",
+      "level": 1,
+      "label_page": 277,
+      "src_page": null,
+      "page": 276
+    },
+    {
+      "title": "10.1 Metal-Oxide-Semiconductor Field Effect Transistors",
+      "level": 2,
+      "label_page": 278,
+      "src_page": null,
+      "page": 277
+    },
+    {
+      "title": "10.1.1 Approximation",
+      "level": 3,
+      "label_page": 280,
+      "src_page": null,
+      "page": 279
+    },
+    {
+      "title": "10.1.2 Static Small-Signal Linear Model",
+      "level": 3,
+      "label_page": 299,
+      "src_page": null,
+      "page": 298
+    },
+    {
+      "title": "10.2 Junction Field Effect Transistors",
+      "level": 2,
+      "label_page": 308,
+      "src_page": null,
+      "page": 307
+    },
+    {
+      "title": "10.2.1 Large-Signal Model",
+      "level": 3,
+      "label_page": 309,
+      "src_page": null,
+      "page": 308
+    },
+    {
+      "title": "10.2.2 Static Small-Signal Linear Model",
+      "level": 3,
+      "label_page": 315,
+      "src_page": null,
+      "page": 314
+    },
+    {
+      "title": "10.3 Metal-Semiconductor Field Effect Transistors",
+      "level": 2,
+      "label_page": 317,
+      "src_page": null,
+      "page": 316
+    },
+    {
+      "title": "10.2.3 High-Frequency Small-Signal Model",
+      "level": 3,
+      "label_page": 317,
+      "src_page": null,
+      "page": 316
+    },
+    {
+      "title": "10.3.1 Basic Concept and Modeling",
+      "level": 3,
+      "label_page": 317,
+      "src_page": null,
+      "page": 316
+    },
+    {
+      "title": "10.3.2 Velocity Saturation in MESFETs",
+      "level": 3,
+      "label_page": 319,
+      "src_page": null,
+      "page": 318
+    },
+    {
+      "title": "10.4 Summary",
+      "level": 2,
+      "label_page": 325,
+      "src_page": null,
+      "page": 324
+    },
+    {
+      "title": "11 Single-Transistor Linear Amplifier Stages",
+      "level": 1,
+      "label_page": 329,
+      "src_page": null,
+      "page": 328
+    },
+    {
+      "title": "11.1 Biasing Transistors",
+      "level": 2,
+      "label_page": 330,
+      "src_page": null,
+      "page": 329
+    },
+    {
+      "title": "11.1.1 Bipolar Transistor Biasing",
+      "level": 3,
+      "label_page": 330,
+      "src_page": null,
+      "page": 329
+    },
+    {
+      "title": "11.1.2 Field-Effect Transistor Biasing",
+      "level": 3,
+      "label_page": 334,
+      "src_page": null,
+      "page": 333
+    },
+    {
+      "title": "11.2 The Concept of Mid-band",
+      "level": 2,
+      "label_page": 337,
+      "src_page": null,
+      "page": 336
+    },
+    {
+      "title": "11.3 Single-Bipolar-Transistor Amplifiers",
+      "level": 2,
+      "label_page": 339,
+      "src_page": null,
+      "page": 338
+    },
+    {
+      "title": "11.3.2 Degenerate-Emitter Stage",
+      "level": 3,
+      "label_page": 350,
+      "src_page": null,
+      "page": 349
+    },
+    {
+      "title": "11.3.3 Common-Base Stage",
+      "level": 3,
+      "label_page": 353,
+      "src_page": null,
+      "page": 352
+    },
+    {
+      "title": "11.3.4 Emitter-Follower Stage",
+      "level": 3,
+      "label_page": 355,
+      "src_page": null,
+      "page": 354
+    },
+    {
+      "title": "11.4 Single Field Effect Transistor Amplifiers",
+      "level": 2,
+      "label_page": 357,
+      "src_page": null,
+      "page": 356
+    },
+    {
+      "title": "11.4.1 Common-Source Stage",
+      "level": 3,
+      "label_page": 358,
+      "src_page": null,
+      "page": 357
+    },
+    {
+      "title": "11.4.3 Common-gate",
+      "level": 3,
+      "label_page": 373,
+      "src_page": null,
+      "page": 372
+    },
+    {
+      "title": "11.4.4 Source-follower",
+      "level": 3,
+      "label_page": 374,
+      "src_page": null,
+      "page": 373
+    },
+    {
+      "title": "11.5 Summary",
+      "level": 2,
+      "label_page": 375,
+      "src_page": null,
+      "page": 374
+    },
+    {
+      "title": "12 Differential Amplifier Stages",
+      "level": 1,
+      "label_page": 385,
+      "src_page": null,
+      "page": 384
+    },
+    {
+      "title": "12.1 Basic Topology",
+      "level": 2,
+      "label_page": 385,
+      "src_page": null,
+      "page": 384
+    },
+    {
+      "title": "12.2 Large-Signal Analysis",
+      "level": 2,
+      "label_page": 387,
+      "src_page": null,
+      "page": 386
+    },
+    {
+      "title": "12.2.1 Bipolar Differential Amplifier Transfer Characteristic",
+      "level": 3,
+      "label_page": 388,
+      "src_page": null,
+      "page": 387
+    },
+    {
+      "title": "12.2.2 MOSFET Differential Amplifier Transfer Characteristic",
+      "level": 3,
+      "label_page": 390,
+      "src_page": null,
+      "page": 389
+    },
+    {
+      "title": "12.2.3 Difference and Common Mode Inputs",
+      "level": 3,
+      "label_page": 393,
+      "src_page": null,
+      "page": 392
+    },
+    {
+      "title": "12.3 Small-Signal Linear Analysis",
+      "level": 2,
+      "label_page": 394,
+      "src_page": null,
+      "page": 393
+    },
+    {
+      "title": "12.3.1 Half-Circuit Techniques",
+      "level": 3,
+      "label_page": 394,
+      "src_page": null,
+      "page": 393
+    },
+    {
+      "title": "12.4 Outputs Current Mirrors and Active Loads",
+      "level": 2,
+      "label_page": 404,
+      "src_page": null,
+      "page": 403
+    },
+    {
+      "title": "12.5 Current Source Designs",
+      "level": 2,
+      "label_page": 407,
+      "src_page": null,
+      "page": 406
+    },
+    {
+      "title": "12.5.1 Bipolar Current Sources",
+      "level": 3,
+      "label_page": 408,
+      "src_page": null,
+      "page": 407
+    },
+    {
+      "title": "12.5.2 MOSFET Current Sources",
+      "level": 3,
+      "label_page": 412,
+      "src_page": null,
+      "page": 411
+    },
+    {
+      "title": "12.6 Summary",
+      "level": 2,
+      "label_page": 415,
+      "src_page": null,
+      "page": 414
+    },
+    {
+      "title": "13 Multistage Amplifiers",
+      "level": 1,
+      "label_page": 425,
+      "src_page": null,
+      "page": 424
+    },
+    {
+      "title": "13.1 Capacitavely Coupled Cascade",
+      "level": 2,
+      "label_page": 426,
+      "src_page": null,
+      "page": 425
+    },
+    {
+      "title": "13.2 Direct-Coupled Amplifiers",
+      "level": 2,
+      "label_page": 431,
+      "src_page": null,
+      "page": 430
+    },
+    {
+      "title": "13.2.1 Direct-Coupled Cascade",
+      "level": 3,
+      "label_page": 431,
+      "src_page": null,
+      "page": 430
+    },
+    {
+      "title": "13.2.2 Cascode",
+      "level": 3,
+      "label_page": 434,
+      "src_page": null,
+      "page": 433
+    },
+    {
+      "title": "13.2.3 Darlington",
+      "level": 3,
+      "label_page": 436,
+      "src_page": null,
+      "page": 435
+    },
+    {
+      "title": "13.2.4 Emitter/Source-Coupled Cascode",
+      "level": 3,
+      "label_page": 442,
+      "src_page": null,
+      "page": 441
+    },
+    {
+      "title": "13.2.5 Complementary Output",
+      "level": 3,
+      "label_page": 445,
+      "src_page": null,
+      "page": 444
+    },
+    {
+      "title": "13.3 Multistage Differential Amplifiers",
+      "level": 2,
+      "label_page": 449,
+      "src_page": null,
+      "page": 448
+    },
+    {
+      "title": "13.4 A Design Exercise: A Basic npn Op-Amp",
+      "level": 2,
+      "label_page": 455,
+      "src_page": null,
+      "page": 454
+    },
+    {
+      "title": "13.4.1 The Parts",
+      "level": 3,
+      "label_page": 455,
+      "src_page": null,
+      "page": 454
+    },
+    {
+      "title": "13.4.2 The Whole",
+      "level": 3,
+      "label_page": 459,
+      "src_page": null,
+      "page": 458
+    },
+    {
+      "title": "13.5 Beyond Basic: Design with BiCMOS",
+      "level": 2,
+      "label_page": 461,
+      "src_page": null,
+      "page": 460
+    },
+    {
+      "title": "13.5.1 Darlington Second Stage",
+      "level": 3,
+      "label_page": 464,
+      "src_page": null,
+      "page": 463
+    },
+    {
+      "title": "13.5.2 p-MOS Current Mirror and Second Stage",
+      "level": 3,
+      "label_page": 466,
+      "src_page": null,
+      "page": 465
+    },
+    {
+      "title": "13.6 Summary",
+      "level": 2,
+      "label_page": 469,
+      "src_page": null,
+      "page": 468
+    },
+    {
+      "title": "14 High-Frequency Analysis of Linear Amplifiers",
+      "level": 1,
+      "label_page": 477,
+      "src_page": null,
+      "page": 476
+    },
+    {
+      "title": "14.1 Determining the Bounds of the Mid-Band Range",
+      "level": 2,
+      "label_page": 477,
+      "src_page": null,
+      "page": 476
+    },
+    {
+      "title": "14.1.1 Method of Open-circuit Time Constants",
+      "level": 3,
+      "label_page": 478,
+      "src_page": null,
+      "page": 477
+    },
+    {
+      "title": "14.1.2 Method of Short-circuit Time Constants",
+      "level": 3,
+      "label_page": 479,
+      "src_page": null,
+      "page": 478
+    },
+    {
+      "title": "14.2 Examination of Specific Circuit Topologies",
+      "level": 2,
+      "label_page": 480,
+      "src_page": null,
+      "page": 479
+    },
+    {
+      "title": "14.2.1 Common-Emitter/Source",
+      "level": 3,
+      "label_page": 480,
+      "src_page": null,
+      "page": 479
+    },
+    {
+      "title": "14.2.2 The Miller Effect",
+      "level": 3,
+      "label_page": 484,
+      "src_page": null,
+      "page": 483
+    },
+    {
+      "title": "14.2.3 Degenerate-Emitter/Source",
+      "level": 3,
+      "label_page": 488,
+      "src_page": null,
+      "page": 487
+    },
+    {
+      "title": "14.2.5 Common-Base/Gate",
+      "level": 3,
+      "label_page": 491,
+      "src_page": null,
+      "page": 490
+    },
+    {
+      "title": "14.2.7 Darlington Pair",
+      "level": 3,
+      "label_page": 495,
+      "src_page": null,
+      "page": 494
+    },
+    {
+      "title": "14.3 Intrinsic High-Frequency Limits of Transistors",
+      "level": 2,
+      "label_page": 496,
+      "src_page": null,
+      "page": 495
+    },
+    {
+      "title": "14.3.1 Bipolar Transistors",
+      "level": 3,
+      "label_page": 496,
+      "src_page": null,
+      "page": 495
+    },
+    {
+      "title": "14.3.2 Field Effect Transistors",
+      "level": 3,
+      "label_page": 499,
+      "src_page": null,
+      "page": 498
+    },
+    {
+      "title": "14.4 Summary",
+      "level": 2,
+      "label_page": 505,
+      "src_page": null,
+      "page": 504
+    },
+    {
+      "title": "15 Digital Building-Block Circuits",
+      "level": 1,
+      "label_page": 511,
+      "src_page": null,
+      "page": 510
+    },
+    {
+      "title": "15.1 Generic Binary Logic Circuits",
+      "level": 2,
+      "label_page": 512,
+      "src_page": null,
+      "page": 511
+    },
+    {
+      "title": "15.1.1 Generic Inverter",
+      "level": 3,
+      "label_page": 512,
+      "src_page": null,
+      "page": 511
+    },
+    {
+      "title": "15.1.3 Objectives in Inverter Design",
+      "level": 3,
+      "label_page": 516,
+      "src_page": null,
+      "page": 515
+    },
+    {
+      "title": "15.1.4 Determining the Transfer Characteristic",
+      "level": 3,
+      "label_page": 521,
+      "src_page": null,
+      "page": 520
+    },
+    {
+      "title": "15.2 MOSFET Logic",
+      "level": 2,
+      "label_page": 522,
+      "src_page": null,
+      "page": 521
+    },
+    {
+      "title": "15.2.2 Enhancement Mode Loads",
+      "level": 3,
+      "label_page": 526,
+      "src_page": null,
+      "page": 525
+    },
+    {
+      "title": "15.2.3 Depletion Mode Load: n-MOS",
+      "level": 3,
+      "label_page": 528,
+      "src_page": null,
+      "page": 527
+    },
+    {
+      "title": "15.2.4 Complementary Load: CMOS",
+      "level": 3,
+      "label_page": 533,
+      "src_page": null,
+      "page": 532
+    },
+    {
+      "title": "15.3 Bipolar Inverters",
+      "level": 2,
+      "label_page": 536,
+      "src_page": null,
+      "page": 535
+    },
+    {
+      "title": "15.3.1 The Simple Bipolar Inverter",
+      "level": 3,
+      "label_page": 537,
+      "src_page": null,
+      "page": 536
+    },
+    {
+      "title": "15.3.2 Transistor-Transistor Logic: TTL",
+      "level": 3,
+      "label_page": 539,
+      "src_page": null,
+      "page": 538
+    },
+    {
+      "title": "15.3.3 Emitter-Coupled Logic: ECL",
+      "level": 3,
+      "label_page": 543,
+      "src_page": null,
+      "page": 542
+    },
+    {
+      "title": "15.4 Memory Cells",
+      "level": 2,
+      "label_page": 546,
+      "src_page": null,
+      "page": 545
+    },
+    {
+      "title": "15.4.1 Static Memory Cells",
+      "level": 3,
+      "label_page": 547,
+      "src_page": null,
+      "page": 546
+    },
+    {
+      "title": "15.4.2 Dynamic Memory Cells",
+      "level": 3,
+      "label_page": 550,
+      "src_page": null,
+      "page": 549
+    },
+    {
+      "title": "15.5 Summary",
+      "level": 2,
+      "label_page": 552,
+      "src_page": null,
+      "page": 551
+    },
+    {
+      "title": "16 Switching Transients in Devices and Circuits",
+      "level": 1,
+      "label_page": 559,
+      "src_page": null,
+      "page": 558
+    },
+    {
+      "title": "16.1 General Techniques",
+      "level": 2,
+      "label_page": 560,
+      "src_page": null,
+      "page": 559
+    },
+    {
+      "title": "16.2 Turning Devices On and Off",
+      "level": 2,
+      "label_page": 562,
+      "src_page": null,
+      "page": 561
+    },
+    {
+      "title": "16.2.1 Bipolar Junction Devices",
+      "level": 3,
+      "label_page": 563,
+      "src_page": null,
+      "page": 562
+    },
+    {
+      "title": "16.2.2 Field Effect Devices",
+      "level": 3,
+      "label_page": 573,
+      "src_page": null,
+      "page": 572
+    },
+    {
+      "title": "16.3 Inverter Switching Times and Gate Delays",
+      "level": 2,
+      "label_page": 584,
+      "src_page": null,
+      "page": 583
+    },
+    {
+      "title": "16.3.1 CMOS and Other MOSFET Inverters",
+      "level": 3,
+      "label_page": 584,
+      "src_page": null,
+      "page": 583
+    },
+    {
+      "title": "16.3.2 TTL and ECL Gates",
+      "level": 3,
+      "label_page": 589,
+      "src_page": null,
+      "page": 588
+    },
+    {
+      "title": "16.3.3 Device and Circuit Scaling",
+      "level": 3,
+      "label_page": 592,
+      "src_page": null,
+      "page": 591
+    },
+    {
+      "title": "16.4 Summary",
+      "level": 2,
+      "label_page": 597,
+      "src_page": null,
+      "page": 596
+    },
+    {
+      "title": "Appendicies",
+      "level": 1,
+      "label_page": 603,
+      "src_page": null,
+      "page": 602
+    },
+    {
+      "title": "A Some Representative Properties of Common Senliconductors",
+      "level": 2,
+      "label_page": 603,
+      "src_page": null,
+      "page": 602
+    },
+    {
+      "title": "Seeing Holes and Electrons",
+      "level": 2,
+      "label_page": 605,
+      "src_page": null,
+      "page": 604
+    },
+    {
+      "title": "B Seeing holes and electrons",
+      "level": 2,
+      "label_page": 605,
+      "src_page": null,
+      "page": 604
+    },
+    {
+      "title": "B.1 Hot Point Probe Measurement",
+      "level": 3,
+      "label_page": 605,
+      "src_page": null,
+      "page": 604
+    },
+    {
+      "title": "B.2 Hall Effect Measurement",
+      "level": 3,
+      "label_page": 607,
+      "src_page": null,
+      "page": 606
+    },
+    {
+      "title": "C Some Important Concepts of Solid-state Physics",
+      "level": 2,
+      "label_page": 611,
+      "src_page": null,
+      "page": 610
+    },
+    {
+      "title": "C.1 Energy Bands",
+      "level": 3,
+      "label_page": 611,
+      "src_page": null,
+      "page": 610
+    },
+    {
+      "title": "C.2 Effective Mass Theory",
+      "level": 3,
+      "label_page": 624,
+      "src_page": null,
+      "page": 623
+    },
+    {
+      "title": "D Quantifying the Tendency to Quasineutrality",
+      "level": 2,
+      "label_page": 627,
+      "src_page": null,
+      "page": 626
+    },
+    {
+      "title": "D.1 Uniform Time-varping Excitation: TD",
+      "level": 3,
+      "label_page": 628,
+      "src_page": null,
+      "page": 627
+    },
+    {
+      "title": "D.2 Non-uniform Static Excitation: LD",
+      "level": 3,
+      "label_page": 629,
+      "src_page": null,
+      "page": 628
+    },
+    {
+      "title": "E Metal-Semiconductor Contacts and Devices",
+      "level": 2,
+      "label_page": 631,
+      "src_page": null,
+      "page": 630
+    },
+    {
+      "title": "E.1 The Metal-Semiconductor Junction in Thermal Equilibrium",
+      "level": 3,
+      "label_page": 631,
+      "src_page": null,
+      "page": 630
+    },
+    {
+      "title": "E.2 Reverse Biased Metal-Semiconductor Junctions",
+      "level": 3,
+      "label_page": 637,
+      "src_page": null,
+      "page": 636
+    },
+    {
+      "title": "E.3 Forward Bias and Currents",
+      "level": 3,
+      "label_page": 637,
+      "src_page": null,
+      "page": 636
+    },
+    {
+      "title": "E.4 Schottky Diodes",
+      "level": 3,
+      "label_page": 640,
+      "src_page": null,
+      "page": 639
+    },
+    {
+      "title": "E.5 Ohmic Contacts",
+      "level": 3,
+      "label_page": 642,
+      "src_page": null,
+      "page": 641
+    },
+    {
+      "title": "G Integrated Circuit Fabrication",
+      "level": 2,
+      "label_page": 649,
+      "src_page": null,
+      "page": 648
+    },
+    {
+      "title": "G.1 Elements of Semiconductor Processing",
+      "level": 3,
+      "label_page": 649,
+      "src_page": null,
+      "page": 648
+    },
+    {
+      "title": "G 1.1 Crystal Growth",
+      "level": 4,
+      "label_page": 650,
+      "src_page": null,
+      "page": 649
+    },
+    {
+      "title": "G.1.2 Doping",
+      "level": 4,
+      "label_page": 652,
+      "src_page": null,
+      "page": 651
+    },
+    {
+      "title": "G 1.3 Encapsulation",
+      "level": 4,
+      "label_page": 654,
+      "src_page": null,
+      "page": 653
+    },
+    {
+      "title": "G 1.4 Microlithography",
+      "level": 4,
+      "label_page": 656,
+      "src_page": null,
+      "page": 655
+    },
+    {
+      "title": "G 1.5 Metallization",
+      "level": 4,
+      "label_page": 659,
+      "src_page": null,
+      "page": 658
+    },
+    {
+      "title": "G.1.6 Etching and Cleaning",
+      "level": 4,
+      "label_page": 660,
+      "src_page": null,
+      "page": 659
+    },
+    {
+      "title": "G.2 Examples of Integrated Circuit Processes",
+      "level": 3,
+      "label_page": 661,
+      "src_page": null,
+      "page": 660
+    },
+    {
+      "title": "G.2.1 p-n Junction Isolated Bipolar IC Technology",
+      "level": 4,
+      "label_page": 662,
+      "src_page": null,
+      "page": 661
+    },
+    {
+      "title": "G.2.2 Dielectrically Isolated Bipolar Technologies",
+      "level": 4,
+      "label_page": 668,
+      "src_page": null,
+      "page": 667
+    },
+    {
+      "title": "G.2.3 Silicon-Gate nMOS Processing",
+      "level": 4,
+      "label_page": 672,
+      "src_page": null,
+      "page": 671
+    },
+    {
+      "title": "G.2.4 A Silicon-Gate CMOS Process",
+      "level": 4,
+      "label_page": 676,
+      "src_page": null,
+      "page": 675
+    },
+    {
+      "title": "G.2.5 BiCMOS",
+      "level": 4,
+      "label_page": 680,
+      "src_page": null,
+      "page": 679
+    },
+    {
+      "title": "G.2.6 Digital Logic Process",
+      "level": 4,
+      "label_page": 682,
+      "src_page": null,
+      "page": 681
+    },
+    {
+      "title": "Index",
+      "level": 1,
+      "label_page": 687,
+      "src_page": null,
+      "page": 686
+    }
+  ],
+  "generator": "textbook_kb"
+}

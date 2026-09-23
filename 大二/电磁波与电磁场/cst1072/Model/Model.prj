@@ -1,0 +1,19 @@
+[Version]
+2
+[Author]
+21747
+[Mesh Cells]
+759,000
+[Mesh Type]
+Hexahedral
+[Last Problem Type]
+High Frequency
+[Last Solver Type]
+HF Time Domain
+[Last Solver Type Abb]
+t
+[Results]
+Port Modes
+[Modeler Unique ID]
+5:cst1072.cst?2106cab0e61f48158146ab55abae69d5?7204:numberofparameters=7:port=1>mode=1>zre=0>zim=0?port=1>mode=2>zre=0>zim=0?port=1>mode=3>zre=0>zim=0?port=1>mode=4>zre=0>zim=0?port=1>mode=5>zre=0>zim=0?port=2>mode=1>zre=0>zim=0?port=2>mode=2>zre=0>zim=0?port=2>mode=3>zre=0>zim=0?port=2>mode=4>zre=0>zim=0?port=2>mode=5>zre=0>zim=0:::l2?de?dh?l?b?t?a
+[Comment]

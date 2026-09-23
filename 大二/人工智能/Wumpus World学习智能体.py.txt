@@ -1,0 +1,1046 @@
+import tkinter as tk
+from tkinter import messagebox, ttk
+import random
+import heapq
+
+
+# ==========================================================
+# ===== 代码中手动配置地图（GUI中不会显示） =====
+# 说明：
+# 1. USE_CUSTOM_MAP = True  时，使用下面这张手动地图
+# 2. USE_CUSTOM_MAP = False 时，仍然沿用随机地图
+# 3. 当前逻辑/概率/RL代码都默认是“1个怪兽 + 1个黑洞”
+#    所以这里只支持 1 个黑洞 pit
+# 4. 坐标范围都是 0~3，起点固定是 [0, 0]
+# ==========================================================
+USE_CUSTOM_MAP = True
+
+CUSTOM_MAP = {
+    "mud": [1, 1],      # 泥地
+    "wumpus": [2, 1],   # 怪兽
+    "gold": [2, 0],     # 金子
+    "pit": [1, 0]       # 黑洞（只支持1个）
+}
+
+
+class WumpusWorld:
+    # ==========================================
+    # 1. 初始化阶段 (Initialization)
+    # ==========================================
+    def __init__(self, root):
+        """ 初始化游戏主窗口和全局配置 """
+        self.root = root
+        self.root.title("Welcome to Wumpus World!")
+
+        # 三个智能体
+        self.role_display_map = {
+            "逻辑智能体": "Logic",
+            "概率智能体": "Probability",
+            "强化学习智能体": "Reinforcement Learning"
+        }
+        self.current_role_name = tk.StringVar(value="概率智能体")
+
+        # 保持系列代码风格，搜索算法控件仍然保留，但默认隐藏
+        self.algo_list = ["广度优先 (BFS)", "深度优先 (DFS)", "一致代价 (UCS)", "贪心搜索 (Greedy)", "A* 搜索"]
+        self.current_algo = tk.StringVar(value="A* 搜索")
+
+        self.kb_map = {}
+        self.pit_prob = 1 / 15
+        self.wumpus_prob = 1 / 15
+
+        # ================================
+        # 强化学习相关参数（新增）
+        # ================================
+        self.rl_actions = [(0, 1), (0, -1), (1, 0), (-1, 0)]   # 上下右左
+        self.rl_action_names = ["上", "下", "右", "左"]
+        self.rl_q_table = {}
+        self.rl_alpha = 0.6
+        self.rl_gamma = 0.9
+        self.rl_episode = 0                 # 已完成训练轮次
+        self.rl_step_in_episode = 0         # 当前轮已走步数
+        self.rl_max_steps = 40              # 超过这个步数，本轮视为失败
+        self.rl_map_signature = None        # 地图变化时重置学习
+        self.fixed_gold_pos = None          # 固定地图下金子的原始位置
+
+        self.main_container = tk.Frame(self.root, bg="#1a1a1a")
+        self.main_container.pack(padx=10, pady=10)
+
+        self.setup_ui()
+        self.init_game()
+
+        self.algo_label.pack_forget()
+        self.algo_menu.pack_forget()
+        self.run_btn.pack(pady=(15, 10), padx=10, fill="x", before=self.reset_btn)
+
+    # ==========================================
+    # 2. 界面构建 (UI Layout)
+    # ==========================================
+    def setup_ui(self):
+        """ 构建 UI """
+        self.canvas = tk.Canvas(
+            self.main_container,
+            width=400,
+            height=400,
+            bg="#1a1a1a",
+            highlightthickness=1,
+            highlightbackground="#444"
+        )
+        self.canvas.pack(side="left", padx=10)
+
+        self.right_panel = tk.Frame(self.main_container, bg="#333", width=200)
+        self.right_panel.pack(side="right", fill="y", padx=5)
+
+        tk.Label(self.right_panel, text="[ 当前角色 ]", fg="#aaa", bg="#333", font=("微软雅黑", 9)).pack(pady=(10, 0))
+
+        self.role_title_label = tk.Label(
+            self.right_panel,
+            text=f"{self.current_role_name.get()} AI",
+            fg="#00f2fe",
+            bg="#333",
+            font=("微软雅黑", 10, "bold")
+        )
+        self.role_title_label.pack(pady=5)
+
+        self.role_menu = ttk.Combobox(
+            self.right_panel,
+            textvariable=self.current_role_name,
+            values=list(self.role_display_map.keys()),
+            state="readonly",
+            width=16
+        )
+        self.role_menu.pack(pady=(0, 10))
+        self.role_menu.bind("<<ComboboxSelected>>", self.on_role_change)
+
+        self.algo_label = tk.Label(self.right_panel, text="[ 搜索算法 ]", fg="#aaa", bg="#333", font=("微软雅黑", 9))
+        self.algo_menu = ttk.Combobox(
+            self.right_panel,
+            textvariable=self.current_algo,
+            values=self.algo_list,
+            state="readonly",
+            width=12
+        )
+
+        self.turn_label = tk.Label(self.right_panel, text="当前代价: 0", fg="white", bg="#333", font=("微软雅黑", 10))
+        self.turn_label.pack(pady=10)
+
+        tk.Label(self.right_panel, text="[ 当前感知 ]", fg="#aaa", bg="#333", font=("微软雅黑", 9)).pack()
+        self.info_label = tk.Label(
+            self.right_panel,
+            text="无",
+            font=("微软雅黑", 10, "bold"),
+            fg="#fccb90",
+            bg="#333",
+            wraplength=150
+        )
+        self.info_label.pack(pady=5)
+
+        tk.Label(self.right_panel, text="----------", fg="#444", bg="#333").pack()
+
+        self.run_btn = tk.Button(
+            self.right_panel,
+            text="执行AI决策(下一步)",
+            command=self.run_ai,
+            bg="#cccccc",
+            fg="#8B0000",
+            font=("微软雅黑", 10, "bold"),
+            activebackground="#eeeeee",
+            cursor="hand2",
+            relief="flat",
+            pady=10
+        )
+
+        self.reset_btn = tk.Button(
+            self.right_panel,
+            text="重新开始游戏",
+            command=self.reset_game,
+            bg="#cccccc",
+            fg="#8B0000",
+            font=("微软雅黑", 10, "bold"),
+            activebackground="#eeeeee",
+            cursor="hand2",
+            relief="flat",
+            pady=10
+        )
+        self.reset_btn.pack(pady=5, padx=10, fill="x")
+
+        self.status_label = tk.Label(
+            self.right_panel,
+            text="系统就绪",
+            font=("微软雅黑", 9),
+            fg="#00f2fe",
+            bg="#333",
+            wraplength=160,
+            justify="left"
+        )
+        self.status_label.pack(side="bottom", pady=10)
+
+    # ==========================================
+    # 角色切换事件
+    # ==========================================
+    def on_role_change(self, event=None):
+        self.role_title_label.config(text=f"{self.current_role_name.get()} AI")
+        self.reset_game()
+
+        if self.current_role_name.get() == "强化学习智能体":
+            self.status_label.config(
+                text=f"已切换为强化学习智能体\n已完成训练轮次: {self.rl_episode}", # \n当前探索率: {self.get_rl_epsilon():.2f}
+                fg="#00ff00"
+            )
+        else:
+            self.status_label.config(text=f"已切换为{self.current_role_name.get()}", fg="#00ff00")
+
+    # ==========================================
+    # 隐藏式自定义地图读取
+    # ==========================================
+    def get_custom_map_from_code(self):
+        """从代码配置区读取手动地图；若配置非法则抛出异常"""
+        required_keys = ["mud", "wumpus", "gold", "pit"]
+        for key in required_keys:
+            if key not in CUSTOM_MAP:
+                raise ValueError(f"CUSTOM_MAP 缺少键：{key}")
+
+        mud = list(CUSTOM_MAP["mud"])
+        wumpus = list(CUSTOM_MAP["wumpus"])
+        gold = list(CUSTOM_MAP["gold"])
+        pit = list(CUSTOM_MAP["pit"])
+
+        all_positions = {
+            "mud": mud,
+            "wumpus": wumpus,
+            "gold": gold,
+            "pit": pit
+        }
+
+        for name, pos in all_positions.items():
+            if len(pos) != 2:
+                raise ValueError(f"{name} 坐标格式错误，应为 [x, y]")
+            if not (0 <= pos[0] < 4 and 0 <= pos[1] < 4):
+                raise ValueError(f"{name} 坐标越界：{pos}，合法范围是 0~3")
+
+        for name, pos in all_positions.items():
+            if pos == [0, 0]:
+                raise ValueError(f"{name} 不能放在起点 [0, 0]")
+
+        if wumpus == pit:
+            raise ValueError("wumpus 和 pit 不能在同一个格子")
+
+        if gold == wumpus or gold == pit:
+            raise ValueError("gold 不能与 wumpus 或 pit 重合")
+
+        # mud 是否与其他元素重合，这里不强制禁止
+        return mud, wumpus, gold, [pit]
+
+    # ==========================================
+    # 强化学习辅助函数（新增）
+    # ==========================================
+    def reset_rl_learning(self):
+        """地图改变时，重置强化学习记忆"""
+        self.rl_q_table = {}
+        self.rl_episode = 0
+        self.rl_step_in_episode = 0
+
+    def get_rl_epsilon(self):
+        """
+        让强化学习智能体体现：
+        - 前几轮探索较多，容易犯错
+        - 后面逐渐不探索，固定走学到的最优路径
+        """
+        if self.rl_episode < 3:
+            return 0.8
+        elif self.rl_episode < 6:
+            return 0.2
+        else:
+            return 0.0
+
+    def get_rl_state(self):
+        """RL 状态：位置 + 是否已拿到金子"""
+        return (self.player_pos[0], self.player_pos[1], 1 if self.has_gold else 0)
+
+    def get_valid_rl_actions(self, state):
+        """给定状态下的合法动作编号"""
+        x, y, _ = state
+        valid = []
+        for i, (dx, dy) in enumerate(self.rl_actions):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < 4 and 0 <= ny < 4:
+                valid.append(i)
+        return valid
+
+    def get_q_value(self, state, action):
+        return self.rl_q_table.get((state, action), 0.0)
+
+    def choose_rl_action(self, state):
+        """
+        epsilon-greedy：
+        - 前几轮探索
+        - 后面纯利用
+        """
+        valid_actions = self.get_valid_rl_actions(state)
+        epsilon = self.get_rl_epsilon()
+
+        if random.random() < epsilon:
+            return random.choice(valid_actions), True
+
+        q_values = [self.get_q_value(state, a) for a in valid_actions]
+        best_q = max(q_values)
+        best_actions = [a for a in valid_actions if self.get_q_value(state, a) == best_q]
+        return random.choice(best_actions), False
+
+    def update_rl_q(self, state, action, reward, next_state, done):
+        """Q-learning 更新"""
+        old_q = self.get_q_value(state, action)
+
+        if done:
+            target = reward
+        else:
+            next_valid = self.get_valid_rl_actions(next_state)
+            next_max_q = max([self.get_q_value(next_state, a) for a in next_valid], default=0.0)
+            target = reward + self.rl_gamma * next_max_q
+
+        new_q = old_q + self.rl_alpha * (target - old_q)
+        self.rl_q_table[(state, action)] = new_q
+
+    def calc_rl_reward(self, old_state, new_state, step_cost, picked_gold, died, won):
+        """
+        强化学习奖励设计：
+        - 每走一步都有代价
+        - 更靠近当前目标（去拿金子 / 拿到后回家）有额外奖励
+        - 死亡大惩罚，胜利大奖励
+        """
+        ox, oy, old_has_gold = old_state
+        nx, ny, new_has_gold = new_state
+
+        reward = -float(step_cost)
+
+        if old_has_gold == 0:
+            # 没拿金子时，鼓励靠近金子
+            old_dist = abs(ox - self.fixed_gold_pos[0]) + abs(oy - self.fixed_gold_pos[1])
+            new_dist = abs(nx - self.fixed_gold_pos[0]) + abs(ny - self.fixed_gold_pos[1])
+            reward += 2.0 * (old_dist - new_dist)
+        else:
+            # 拿到金子后，鼓励靠近起点
+            old_dist = abs(ox - 0) + abs(oy - 0)
+            new_dist = abs(nx - 0) + abs(ny - 0)
+            reward += 2.0 * (old_dist - new_dist)
+
+        if picked_gold:
+            reward += 40.0
+
+        if died:
+            reward -= 120.0
+
+        if won:
+            reward += 150.0
+
+        return reward
+
+    def finish_rl_episode(self, msg):
+        """结束一轮 RL 训练，并自动重开下一轮"""
+        self.rl_episode += 1
+        self.game_over = True
+        self.show_all = True
+        self.update_board()
+        self.root.update()
+
+        messagebox.showinfo(
+            "游戏结束",
+            f"{msg}\n最终代价: {self.turn_count}\n已完成训练轮次: {self.rl_episode}"
+        )
+
+        self.reset_game()
+        self.status_label.config(
+            text=f"RL 已完成第 {self.rl_episode} 轮训练\n", # \n当前探索率: {self.get_rl_epsilon():.2f}
+            fg="#00ff00"
+        )
+
+    # ==========================================
+    # 3. 游戏核心逻辑
+    # ==========================================
+    def init_game(self):
+        """ 初始化地图与知识库：优先使用代码中手动设置的地图，否则随机生成 """
+        self.player_pos = [0, 0]
+        self.has_gold = False
+        self.visited = set([(0, 0)])
+        self.game_over = False
+        self.show_all = False
+        self.turn_count = 0
+        self.rl_step_in_episode = 0
+
+        # 统一知识库结构，兼容多个智能体
+        self.kb_map = {
+            (x, y): {
+                "safe": False,
+                "p_pit": self.pit_prob,
+                "p_wumpus": self.wumpus_prob,
+                "p_safe": 1.0 - self.pit_prob - self.wumpus_prob
+            }
+            for x in range(4) for y in range(4)
+        }
+
+        if USE_CUSTOM_MAP:
+            try:
+                self.mud_pos, self.wumpus_pos, self.gold_pos, self.pit_pos = self.get_custom_map_from_code()
+            except ValueError as e:
+                messagebox.showwarning("地图配置错误", f"代码中的 CUSTOM_MAP 配置有误，将自动改为随机地图。\n\n原因：{e}")
+                random.seed()
+
+                mud_candidates = [[x, y] for x in range(4) for y in range(4) if [x, y] != [0, 0]]
+                self.mud_pos = random.choice(mud_candidates)
+
+                coords = [(x, y) for x in range(4) for y in range(4) if (x, y) != (0, 0)]
+                random.shuffle(coords)
+                self.wumpus_pos = list(coords.pop())
+                self.gold_pos = list(coords.pop())
+                self.pit_pos = [list(coords.pop())]
+        else:
+            random.seed()
+
+            mud_candidates = [[x, y] for x in range(4) for y in range(4) if [x, y] != [0, 0]]
+            self.mud_pos = random.choice(mud_candidates)
+
+            coords = [(x, y) for x in range(4) for y in range(4) if (x, y) != (0, 0)]
+            random.shuffle(coords)
+            self.wumpus_pos = list(coords.pop())
+            self.gold_pos = list(coords.pop())
+            self.pit_pos = [list(coords.pop())]
+
+        # 保存固定地图下金子的原始位置，给强化学习奖励函数使用
+        self.fixed_gold_pos = self.gold_pos[:]
+
+        # 地图改变时，重置强化学习记忆
+        current_signature = (
+            tuple(self.mud_pos),
+            tuple(self.wumpus_pos),
+            tuple(self.fixed_gold_pos),
+            tuple(tuple(p) for p in self.pit_pos)
+        )
+        if self.rl_map_signature != current_signature:
+            self.rl_map_signature = current_signature
+            self.reset_rl_learning()
+
+        self.update_kb()
+        self.update_board()
+
+    def reset_game(self):
+        self.init_game()
+        self.turn_label.config(text="当前代价: 0")
+        self.status_label.config(text="局面已重置...", fg="#00ff00")
+
+    def move(self, dx, dy):
+        if self.game_over:
+            return False
+
+        nx, ny = self.player_pos[0] + dx, self.player_pos[1] + dy
+
+        if 0 <= nx < 4 and 0 <= ny < 4:
+            cost = 5 if [nx, ny] == self.mud_pos else 1
+            self.turn_count += cost
+            self.turn_label.config(text=f"当前代价: {self.turn_count}")
+
+            self.player_pos = [nx, ny]
+            self.visited.add((nx, ny))
+
+            if self.has_gold:
+                self.gold_pos = [nx, ny]
+
+            self.update_kb()
+            self.update_board()
+            return True
+        return False
+
+    def human_key_handler(self, key):
+        """ 键盘处理函数已禁用，保留接口 """
+        pass
+
+    def check_state(self):
+        px, py = self.player_pos
+        if [px, py] == self.wumpus_pos:
+            self.trigger_end("💀 你被怪兽吃掉了！")
+        elif [px, py] in self.pit_pos:
+            self.trigger_end("🕳️ 你掉进了黑洞！")
+        elif [px, py] == self.gold_pos and not self.has_gold:
+            self.has_gold = True
+            self.status_label.config(text="拿到金子！规划返程。", fg="#FFD700")
+            self.update_board()
+        elif self.has_gold and [px, py] == [0, 0]:
+            self.trigger_end("🏆 成功带回金子！")
+
+    def trigger_end(self, msg):
+        self.game_over = True
+        self.show_all = True
+        self.update_board()
+        self.root.update()
+        messagebox.showinfo("游戏结束", f"{msg}\n最终代价: {self.turn_count}")
+        self.reset_game()
+
+    # ==========================================
+    # 4. 通用辅助函数
+    # ==========================================
+    def get_adjacent(self, x, y):
+        return [
+            (x + dx, y + dy)
+            for dx, dy in [(0, 1), (0, -1), (1, 0), (-1, 0)]
+            if 0 <= x + dx < 4 and 0 <= y + dy < 4
+        ]
+
+    def is_adjacent(self, a, b):
+        return abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
+
+    def update_kb(self):
+        role = self.current_role_name.get()
+        if role == "逻辑智能体":
+            self.update_kb_logic()
+        elif role == "概率智能体":
+            self.update_kb_probability()
+        else:
+            self.update_kb_rl()
+
+    # ==========================================
+    # 5. 逻辑智能体部分
+    # ==========================================
+    def update_kb_logic(self):
+        """逻辑智能体知识库更新：沿用原来的逻辑智能体思路"""
+        px, py = self.player_pos
+        percepts = self.get_percepts(px, py)
+
+        self.kb_map[(px, py)]["p_pit"] = 0.0
+        self.kb_map[(px, py)]["p_wumpus"] = 0.0
+        self.kb_map[(px, py)]["p_safe"] = 1.0
+        self.kb_map[(px, py)]["safe"] = True
+
+        adj = self.get_adjacent(px, py)
+
+        if "微风" not in percepts:
+            for nx, ny in adj:
+                self.kb_map[(nx, ny)]["p_pit"] = 0.0
+
+        if "臭气" not in percepts:
+            for nx, ny in adj:
+                self.kb_map[(nx, ny)]["p_wumpus"] = 0.0
+
+        for pos in self.kb_map:
+            p_pit = self.kb_map[pos]["p_pit"]
+            p_wumpus = self.kb_map[pos]["p_wumpus"]
+
+            if p_pit == 0.0 and p_wumpus == 0.0:
+                self.kb_map[pos]["safe"] = True
+                self.kb_map[pos]["p_safe"] = 1.0
+            else:
+                self.kb_map[pos]["safe"] = False
+                self.kb_map[pos]["p_safe"] = max(0.0, 1.0 - p_pit - p_wumpus)
+
+    def find_safe_path(self, start, target):
+        """逻辑智能体安全路径搜索：沿用原逻辑智能体 BFS 思路"""
+        queue = [(start, [start])]
+        explored = {start}
+
+        while queue:
+            curr, path = queue.pop(0)
+            if curr == target:
+                return path
+
+            for neighbor in self.get_adjacent(*curr):
+                if (neighbor in self.visited or self.kb_map[neighbor].get("safe")) and neighbor not in explored:
+                    explored.add(neighbor)
+                    queue.append((neighbor, path + [neighbor]))
+        return None
+
+    def run_ai_logic(self):
+        """逻辑智能体决策"""
+        if self.game_over:
+            return
+
+        start = tuple(self.player_pos)
+
+        if self.has_gold:
+            target = (0, 0)
+        else:
+            safe_tiles = [pos for pos, data in self.kb_map.items() if data.get("safe")]
+            unvisited_safe = [pos for pos in safe_tiles if pos not in self.visited]
+
+            if unvisited_safe:
+                unvisited_safe.sort(key=lambda p: abs(p[0] - start[0]) + abs(p[1] - start[1]))
+                target = unvisited_safe[0]
+            else:
+                target = tuple(self.gold_pos)
+
+        path = self.find_safe_path(start, target)
+
+        if path and len(path) > 1:
+            next_step = path[1]
+            self.status_label.config(
+                text=f"目标: {target}\n下一步: {next_step}\n策略: 逻辑安全搜索",
+                fg="#00f2fe"
+            )
+            dx, dy = next_step[0] - start[0], next_step[1] - start[1]
+            self.move(dx, dy)
+            self.root.after(100, self.check_state)
+        else:
+            self.status_label.config(text="寻找安全路径中...", fg="#ff9900")
+
+    # ==========================================
+    # 6. 概率智能体部分
+    # ==========================================
+    def enumerate_consistent_worlds(self):
+        """
+        枚举所有与当前已访问感知一致的世界：
+        世界 = (pit位置, wumpus位置)，且二者不同。
+        """
+        unknown_cells = [(x, y) for x in range(4) for y in range(4) if (x, y) not in self.visited]
+        consistent_worlds = []
+
+        if len(unknown_cells) < 2:
+            return consistent_worlds
+
+        for pit_cell in unknown_cells:
+            for wumpus_cell in unknown_cells:
+                if pit_cell == wumpus_cell:
+                    continue
+
+                ok = True
+                for vx, vy in self.visited:
+                    percepts = self.get_percepts(vx, vy)
+
+                    observed_breeze = "微风" in percepts
+                    observed_stench = "臭气" in percepts
+
+                    predicted_breeze = self.is_adjacent((vx, vy), pit_cell)
+                    predicted_stench = self.is_adjacent((vx, vy), wumpus_cell)
+
+                    if observed_breeze != predicted_breeze:
+                        ok = False
+                        break
+                    if observed_stench != predicted_stench:
+                        ok = False
+                        break
+
+                if ok:
+                    consistent_worlds.append((pit_cell, wumpus_cell))
+
+        return consistent_worlds
+
+    def basic_prob_fallback(self):
+        """
+        极端情况下的一层回退：
+        若一致世界枚举为空，则基于“无微风/无臭气”的确定信息做保守估计。
+        """
+        unknown_cells = [(x, y) for x in range(4) for y in range(4) if (x, y) not in self.visited]
+
+        for pos in self.kb_map:
+            if pos in self.visited:
+                self.kb_map[pos]["p_pit"] = 0.0
+                self.kb_map[pos]["p_wumpus"] = 0.0
+                self.kb_map[pos]["p_safe"] = 1.0
+                self.kb_map[pos]["safe"] = True
+            else:
+                self.kb_map[pos]["p_pit"] = 1.0 / max(1, len(unknown_cells))
+                self.kb_map[pos]["p_wumpus"] = 1.0 / max(1, len(unknown_cells))
+                self.kb_map[pos]["safe"] = False
+
+        impossible_pit = set()
+        impossible_wumpus = set()
+        for vx, vy in self.visited:
+            percepts = self.get_percepts(vx, vy)
+            adj = self.get_adjacent(vx, vy)
+            if "微风" not in percepts:
+                impossible_pit.update(adj)
+            if "臭气" not in percepts:
+                impossible_wumpus.update(adj)
+
+        pit_candidates = [c for c in unknown_cells if c not in impossible_pit]
+        wumpus_candidates = [c for c in unknown_cells if c not in impossible_wumpus]
+
+        for pos in unknown_cells:
+            self.kb_map[pos]["p_pit"] = 1.0 / len(pit_candidates) if pos in pit_candidates and pit_candidates else 0.0
+            self.kb_map[pos]["p_wumpus"] = 1.0 / len(wumpus_candidates) if pos in wumpus_candidates and wumpus_candidates else 0.0
+
+            p_safe = max(0.0, 1.0 - self.kb_map[pos]["p_pit"] - self.kb_map[pos]["p_wumpus"])
+            self.kb_map[pos]["p_safe"] = p_safe
+            self.kb_map[pos]["safe"] = (self.kb_map[pos]["p_pit"] == 0.0 and self.kb_map[pos]["p_wumpus"] == 0.0)
+
+    def update_kb_probability(self):
+        """
+        概率版知识库更新：
+        1. 当前已访问格一定安全
+        2. 枚举所有与已知感知一致的可能世界
+        3. 用频率近似后验概率
+        """
+        for pos in self.kb_map:
+            if pos in self.visited:
+                self.kb_map[pos]["p_pit"] = 0.0
+                self.kb_map[pos]["p_wumpus"] = 0.0
+                self.kb_map[pos]["p_safe"] = 1.0
+                self.kb_map[pos]["safe"] = True
+            else:
+                self.kb_map[pos]["safe"] = False
+
+        worlds = self.enumerate_consistent_worlds()
+
+        if not worlds:
+            self.basic_prob_fallback()
+            return
+
+        total = len(worlds)
+
+        for pos in self.kb_map:
+            if pos in self.visited:
+                continue
+
+            pit_count = sum(1 for pit_cell, _ in worlds if pit_cell == pos)
+            wumpus_count = sum(1 for _, wumpus_cell in worlds if wumpus_cell == pos)
+
+            p_pit = pit_count / total
+            p_wumpus = wumpus_count / total
+            p_safe = max(0.0, 1.0 - p_pit - p_wumpus)
+
+            self.kb_map[pos]["p_pit"] = p_pit
+            self.kb_map[pos]["p_wumpus"] = p_wumpus
+            self.kb_map[pos]["p_safe"] = p_safe
+            self.kb_map[pos]["safe"] = (p_pit == 0.0 and p_wumpus == 0.0)
+
+    def cell_danger(self, pos):
+        """危险度 = 掉坑概率 + 遇怪概率"""
+        data = self.kb_map[pos]
+        return min(1.0, data["p_pit"] + data["p_wumpus"])
+
+    def choose_probability_target(self, start):
+        """
+        概率版目标选择策略（简化版）：
+        1. 若已有金子，则返回起点
+        2. 优先探索已知安全的未访问 frontier
+        3. 若没有绝对安全格，则选择“风险最小 + 距离最近”的 frontier
+        4. 如果有多个并列最优候选，则等概率随机选一个
+        """
+        if self.has_gold:
+            return (0, 0)
+
+        unvisited = [pos for pos in self.kb_map if pos not in self.visited]
+        if not unvisited:
+            return (0, 0)
+
+        frontier = [
+            pos for pos in unvisited
+            if any(n in self.visited for n in self.get_adjacent(*pos))
+        ]
+        candidates = frontier if frontier else unvisited
+
+        safe_candidates = [pos for pos in candidates if self.kb_map[pos]["safe"]]
+        if safe_candidates:
+            best_dist = min(abs(p[0] - start[0]) + abs(p[1] - start[1]) for p in safe_candidates)
+            best_list = [
+                p for p in safe_candidates
+                if abs(p[0] - start[0]) + abs(p[1] - start[1]) == best_dist
+            ]
+            return random.choice(best_list)
+
+        min_risk = min(round(self.cell_danger(p), 6) for p in candidates)
+        risk_best = [p for p in candidates if round(self.cell_danger(p), 6) == min_risk]
+
+        best_dist = min(abs(p[0] - start[0]) + abs(p[1] - start[1]) for p in risk_best)
+        dist_best = [
+            p for p in risk_best
+            if abs(p[0] - start[0]) + abs(p[1] - start[1]) == best_dist
+        ]
+
+        return random.choice(dist_best)
+
+    def estimate_step_cost(self, next_pos):
+        """
+        估计走入 next_pos 的代价：
+        - 基础移动代价：普通格1，已知泥地5
+        - 风险代价：危险度越高，罚分越大
+        """
+        base_cost = 5 if (next_pos in self.visited and list(next_pos) == self.mud_pos) else 1
+        risk_penalty = 25 * self.cell_danger(next_pos)
+        return base_cost + risk_penalty
+
+    def find_prob_path(self, start, target):
+        """
+        概率版路径规划：
+        使用 A*，但把“危险概率”折算进路径代价。
+        """
+        if start == target:
+            return [start]
+
+        frontier = []
+        heapq.heappush(frontier, (0, 0, start, [start]))
+        best_g = {start: 0}
+
+        while frontier:
+            _, g_score, curr, path = heapq.heappop(frontier)
+
+            if curr == target:
+                return path
+
+            neighbors = self.get_adjacent(*curr)
+            random.shuffle(neighbors)
+
+            for neighbor in neighbors:
+                if neighbor not in self.visited and self.cell_danger(neighbor) >= 0.999 and neighbor != target:
+                    continue
+
+                new_g = g_score + self.estimate_step_cost(neighbor)
+
+                if neighbor not in best_g or new_g < best_g[neighbor]:
+                    best_g[neighbor] = new_g
+                    h = abs(neighbor[0] - target[0]) + abs(neighbor[1] - target[1])
+                    f = new_g + h
+                    heapq.heappush(frontier, (f, new_g, neighbor, path + [neighbor]))
+
+        return None
+
+    def emergency_step(self):
+        """
+        当路径规划失败时，保底走法：
+        从相邻格中选最安全的一个。
+        """
+        start = tuple(self.player_pos)
+        neighbors = self.get_adjacent(*start)
+        if not neighbors:
+            return None
+
+        neighbors.sort(
+            key=lambda p: (
+                round(self.cell_danger(p), 6),
+                0 if p in self.visited else 1,
+                abs(p[0]) + abs(p[1])
+            )
+        )
+        return neighbors[0]
+
+    def run_ai_probability(self):
+        """概率智能体决策"""
+        if self.game_over:
+            return
+
+        start = tuple(self.player_pos)
+        self.update_kb_probability()
+
+        target = self.choose_probability_target(start)
+        path = self.find_prob_path(start, target)
+
+        if path and len(path) > 1:
+            next_step = path[1]
+            risk = self.cell_danger(next_step)
+            self.status_label.config(
+                text=f"下一步: {next_step}", # 目标: {target}\n \n风险估计: {risk:.2f}
+                fg="#00f2fe"
+            )
+            dx, dy = next_step[0] - start[0], next_step[1] - start[1]
+            self.move(dx, dy)
+            self.root.after(100, self.check_state)
+            return
+
+        fallback = self.emergency_step()
+        if fallback is not None and fallback != start:
+            risk = self.cell_danger(fallback)
+            self.status_label.config(
+                text=f"未找到完整路径，执行保底决策\n下一步: {fallback}\n风险估计: {risk:.2f}",
+                fg="#ff9900"
+            )
+            dx, dy = fallback[0] - start[0], fallback[1] - start[1]
+            self.move(dx, dy)
+            self.root.after(100, self.check_state)
+        else:
+            self.status_label.config(text="概率智能体：暂时无法决策", fg="red")
+
+    # ==========================================
+    # 7. 强化学习智能体部分（新增）
+    # ==========================================
+    def update_kb_rl(self):
+        """
+        强化学习智能体不依赖逻辑/概率知识库推理。
+        这里保留空函数，只是为了兼容 move() 的统一调用流程。
+        """
+        pass
+
+    def run_ai_rl(self):
+        """强化学习智能体：单步 Q-learning"""
+        if self.game_over:
+            return
+
+        state = self.get_rl_state()
+        action_idx, exploring = self.choose_rl_action(state)
+        dx, dy = self.rl_actions[action_idx]
+        action_name = self.rl_action_names[action_idx]
+        epsilon = self.get_rl_epsilon()
+        old_has_gold = self.has_gold
+
+        moved = self.move(dx, dy)
+        if not moved:
+            # 理论上不会走到这里，因为动作已筛过合法性
+            reward = -10.0
+            self.update_rl_q(state, action_idx, reward, state, False)
+            self.status_label.config(
+                text=f"第 {self.rl_episode + 1} 轮训练\n动作: {action_name}\n结果: 非法动作",
+                fg="#ff9900"
+            )
+            return
+
+        self.rl_step_in_episode += 1
+
+        # 当前步代价（与 move 中一致）
+        step_cost = 5 if self.player_pos == self.mud_pos else 1
+
+        # 判断本步事件
+        died = (self.player_pos == self.wumpus_pos) or (self.player_pos in self.pit_pos)
+        picked_gold = (not old_has_gold) and (self.player_pos == self.fixed_gold_pos)
+
+        if picked_gold:
+            self.has_gold = True
+            self.update_board()
+
+        won = self.has_gold and (self.player_pos == [0, 0])
+
+        next_state = self.get_rl_state()
+        reward = self.calc_rl_reward(state, next_state, step_cost, picked_gold, died, won)
+
+        done = False
+        timeout = False
+
+        if self.rl_step_in_episode >= self.rl_max_steps and (not died) and (not won):
+            timeout = True
+            done = True
+            reward -= 80.0
+        elif died or won:
+            done = True
+
+        self.update_rl_q(state, action_idx, reward, next_state, done)
+
+        mode_text = "探索" if exploring else "利用"
+
+        if picked_gold and (not won):
+            self.status_label.config(
+                text=f"第 {self.rl_episode + 1} 轮训练\n动作: {action_name}\n拿到金子，开始返程", # \n探索率: {epsilon:.2f}（{mode_text}）
+                fg="#FFD700"
+            )
+        else:
+            self.status_label.config(
+                text=f"第 {self.rl_episode + 1} 轮训练\n动作: {action_name}", # \n探索率: {epsilon:.2f}（{mode_text}）
+                fg="#00f2fe"
+            )
+
+        if died:
+            self.finish_rl_episode("💀 强化学习智能体本轮失败：被怪兽吃掉了！")
+        elif self.player_pos in self.pit_pos:
+            self.finish_rl_episode("🕳️ 强化学习智能体本轮失败：掉进黑洞了！")
+        elif won:
+            self.finish_rl_episode("🏆 强化学习智能体本轮成功：已学会带回金子！")
+        elif timeout:
+            self.finish_rl_episode("⏱️ 强化学习智能体本轮超时，视为失败。")
+
+    def run_ai(self):
+        role = self.current_role_name.get()
+        if role == "逻辑智能体":
+            self.run_ai_logic()
+        elif role == "概率智能体":
+            self.run_ai_probability()
+        else:
+            self.run_ai_rl()
+
+    # ==========================================
+    # 8. 画面渲染
+    # ==========================================
+    def risk_color(self, risk):
+        if risk <= 0.01:
+            return "#00ff88"
+        if risk <= 0.30:
+            return "#b8ff5a"
+        if risk <= 0.60:
+            return "#ffd166"
+        return "#ff6b6b"
+
+    def update_board(self):
+        self.canvas.delete("all")
+        cs = 100
+        current_role = self.current_role_name.get()
+
+        for i in range(4):
+            for j in range(4):
+                x1, y1 = i * cs, (3 - j) * cs
+                pos = (i, j)
+
+                if pos in self.visited or self.show_all:
+                    bg = "#3d3d1a" if [i, j] == self.mud_pos else ("#2d2d2d" if pos in self.visited else "#3d1a1a")
+                    self.canvas.create_rectangle(x1, y1, x1 + cs, y1 + cs, fill=bg, outline="#444")
+
+                    if [i, j] == self.mud_pos:
+                        self.canvas.create_text(x1 + 85, y1 + 15, text="泥", fill="orange", font=("Arial", 8))
+
+                    if [i, j] == self.wumpus_pos:
+                        self.draw_wumpus(x1, y1)
+                    elif [i, j] in self.pit_pos:
+                        self.draw_pit(x1, y1)
+
+                    if [i, j] == self.gold_pos:
+                        self.canvas.create_text(x1 + 50, y1 + 50, text="💰", font=("微软雅黑", 28))
+                else:
+                    self.canvas.create_rectangle(x1, y1, x1 + cs, y1 + cs, fill="#121212", outline="#222")
+
+                if not self.show_all and pos not in self.visited:
+                    data = self.kb_map[pos]
+
+                    if current_role == "逻辑智能体":
+                        if data.get("safe"):
+                            self.canvas.create_oval(x1 + 45, y1 + 45, x1 + 55, y1 + 55, fill="#00ff00", outline="")
+                    elif current_role == "概率智能体":
+                        frontier = any(n in self.visited for n in self.get_adjacent(i, j))
+
+                        if data["safe"]:
+                            self.canvas.create_oval(x1 + 45, y1 + 45, x1 + 55, y1 + 55, fill="#00ff00", outline="")
+                        elif frontier:
+                            risk = self.cell_danger(pos)
+                            color = self.risk_color(risk)
+                            self.canvas.create_text(
+                                x1 + 50, y1 + 44,
+                                text=f"{risk:.2f}",
+                                fill=color,
+                                font=("Arial", 12, "bold")
+                            )
+                            self.canvas.create_text(
+                                x1 + 50, y1 + 65,
+                                text=f"坑{data['p_pit']:.2f} 兽{data['p_wumpus']:.2f}",
+                                fill="#bbbbbb",
+                                font=("Arial", 8)
+                            )
+                    else:
+                        # 强化学习智能体：不额外显示逻辑/概率提示
+                        pass
+
+                if [i, j] == self.player_pos:
+                    self.canvas.create_oval(x1 + 25, y1 + 25, x1 + 75, y1 + 75, outline="#00f2fe", width=4)
+
+        cp = self.get_percepts(*self.player_pos)
+        self.info_label.config(text=" | ".join(cp) if cp else "无")
+
+    def draw_wumpus(self, x, y):
+        self.canvas.create_oval(x + 20, y + 30, x + 80, y + 90, fill="#7cfc00", outline="#55a500", width=2)
+
+    def draw_pit(self, x, y):
+        self.canvas.create_oval(x + 25, y + 25, x + 75, y + 75, fill="black", outline="#4b0082", width=2)
+
+    def get_percepts(self, x, y):
+        p = []
+        if abs(x - self.wumpus_pos[0]) + abs(y - self.wumpus_pos[1]) == 1:
+            p.append("臭气")
+        if any(abs(x - pit[0]) + abs(y - pit[1]) == 1 for pit in self.pit_pos):
+            p.append("微风")
+        if [x, y] == self.gold_pos and not self.has_gold:
+            p.append("闪光")
+        if abs(x - self.mud_pos[0]) + abs(y - self.mud_pos[1]) == 1:
+            p.append("土味")
+        return p
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    root.resizable(False, False)
+
+    root.update_idletasks()
+    w, h = 640, 420
+    x = (root.winfo_screenwidth() // 2) - (w // 2)
+    y = (root.winfo_screenheight() // 2) - (h // 2)
+    root.geometry(f"+{x}+{y}")
+
+    game = WumpusWorld(root)
+    root.mainloop()

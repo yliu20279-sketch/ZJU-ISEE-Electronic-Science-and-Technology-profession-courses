@@ -1,0 +1,31 @@
+# ================= 1. 全局任务与环境定义 =================
+task_name: "FHE_MultiChiplet_Interconnect_DSE"
+simulator_type: "GPGPU-Sim"                # 仿真器类型，供 Agent 在遇到报错时结合其内部知识进行诊断
+workload: "FHE_Matrix_Multiplication"      # 当前运行的测试负载
+target_metric: "Execution_Time"            # 核心优化目标
+optimization_goal: "minimize"              # 优化方向
+
+# ================= 2. 智能体行为预算与决策阈值 (新增核心) =================
+agent_control:
+  max_agent_iterations: 50                 # Agent 最大思考与工具调用轮数，防止陷入死循环
+  max_sim_budget: 200                      # 物理仿真最大采样次数上限 (物理仿真昂贵，必须硬性限制)
+
+decision_thresholds:
+  surrogate_r2_min: 0.90                   # [进入求解器的门槛] 代理模型 R^2 分数必须大于此值，否则强制继续采样
+  validation_error_max: 0.05               # [任务成功的门槛] 闭环实测误差需小于 5%，否则将实测点加入数据集重新训练模型
+  convergence_threshold: 0.01              # 求解器连续两次迭代的目标值相对下降幅度
+
+# ================= 3. 架构硬性约束 =================
+constraints:  
+  - metric: "Power"
+    operator: "<="
+    value: 15000.0                         # 单位：W
+
+# ================= 4. 决策变量搜索空间 =================
+# Agent 将在第一步 (analyze_requirements) 读取此空间，并据此生成采样点或约束求解器
+
+search_space:
+  - name: "MicroArch_Params"               
+    type: "composite"
+    num_sm: [10, 20, 40]                   # Volta 的 Clusters 数量
+    l2_cache_size: [2, 8, 24]              # Volta 的 Cache Ways (代表容量) 

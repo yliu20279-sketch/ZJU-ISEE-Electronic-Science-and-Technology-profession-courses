@@ -1,0 +1,668 @@
+import tkinter as tk
+from tkinter import messagebox, ttk
+import random
+import heapq
+
+
+# ==========================================================
+# ===== 代码中手动配置地图（GUI中不会显示） =====
+# 说明：
+# 1. USE_CUSTOM_MAP = True  时，使用下面这张手动地图
+# 2. USE_CUSTOM_MAP = False 时，仍然沿用随机地图
+# 3. 当前概率代码默认是“1个怪兽 + 1个黑洞”
+#    所以这里只支持 1 个黑洞 pit
+# 4. 坐标范围都是 0~3，起点固定是 [0, 0]
+# ==========================================================
+USE_CUSTOM_MAP = True
+
+CUSTOM_MAP = {
+    "mud": [1, 1],      # 泥地
+    "wumpus": [2, 1],   # 怪兽
+    "gold": [2, 0],     # 金子
+    "pit": [1, 0]       # 黑洞（只支持1个）
+}
+
+
+class WumpusWorld:
+    # ==========================================
+    # 1. 初始化阶段 (Initialization)
+    # ==========================================
+    def __init__(self, root):
+        """ 初始化游戏主窗口和全局配置 """
+        self.root = root
+        self.root.title("Welcome to Wumpus World!")
+
+        # 固定为概率智能体
+        self.algo_list = ["广度优先 (BFS)", "深度优先 (DFS)", "一致代价 (UCS)", "贪心搜索 (Greedy)", "A* 搜索"]
+        self.current_algo = tk.StringVar(value="A* 搜索")
+
+        self.kb_map = {}
+        self.pit_prob = 1 / 15
+        self.wumpus_prob = 1 / 15
+
+        self.main_container = tk.Frame(self.root, bg="#1a1a1a")
+        self.main_container.pack(padx=10, pady=10)
+
+        self.setup_ui()
+        self.init_game()
+
+        self.algo_label.pack_forget()
+        self.algo_menu.pack_forget()
+        self.run_btn.pack(pady=(15, 10), padx=10, fill="x", before=self.reset_btn)
+
+    # ==========================================
+    # 2. 界面构建 (UI Layout)
+    # ==========================================
+    def setup_ui(self):
+        """ 构建 UI """
+        self.canvas = tk.Canvas(
+            self.main_container,
+            width=400,
+            height=400,
+            bg="#1a1a1a",
+            highlightthickness=1,
+            highlightbackground="#444"
+        )
+        self.canvas.pack(side="left", padx=10)
+
+        self.right_panel = tk.Frame(self.main_container, bg="#333", width=200)
+        self.right_panel.pack(side="right", fill="y", padx=5)
+
+        tk.Label(self.right_panel, text="[ 当前角色 ]", fg="#aaa", bg="#333", font=("微软雅黑", 9)).pack(pady=(10, 0))
+        tk.Label(
+            self.right_panel,
+            text="概率智能体 AI",
+            fg="#00f2fe",
+            bg="#333",
+            font=("微软雅黑", 10, "bold")
+        ).pack(pady=5)
+
+        self.algo_label = tk.Label(self.right_panel, text="[ 搜索算法 ]", fg="#aaa", bg="#333", font=("微软雅黑", 9))
+        self.algo_menu = ttk.Combobox(
+            self.right_panel,
+            textvariable=self.current_algo,
+            values=self.algo_list,
+            state="readonly",
+            width=12
+        )
+
+        self.turn_label = tk.Label(self.right_panel, text="当前代价: 0", fg="white", bg="#333", font=("微软雅黑", 10))
+        self.turn_label.pack(pady=10)
+
+        tk.Label(self.right_panel, text="[ 当前感知 ]", fg="#aaa", bg="#333", font=("微软雅黑", 9)).pack()
+        self.info_label = tk.Label(
+            self.right_panel,
+            text="无",
+            font=("微软雅黑", 10, "bold"),
+            fg="#fccb90",
+            bg="#333",
+            wraplength=150
+        )
+        self.info_label.pack(pady=5)
+
+        tk.Label(self.right_panel, text="----------", fg="#444", bg="#333").pack()
+
+        self.run_btn = tk.Button(
+            self.right_panel,
+            text="执行AI决策(下一步)",
+            command=self.run_ai,
+            bg="#cccccc",
+            fg="#8B0000",
+            font=("微软雅黑", 10, "bold"),
+            activebackground="#eeeeee",
+            cursor="hand2",
+            relief="flat",
+            pady=10
+        )
+
+        self.reset_btn = tk.Button(
+            self.right_panel,
+            text="重新开始游戏",
+            command=self.reset_game,
+            bg="#cccccc",
+            fg="#8B0000",
+            font=("微软雅黑", 10, "bold"),
+            activebackground="#eeeeee",
+            cursor="hand2",
+            relief="flat",
+            pady=10
+        )
+        self.reset_btn.pack(pady=5, padx=10, fill="x")
+
+        self.status_label = tk.Label(
+            self.right_panel,
+            text="系统就绪",
+            font=("微软雅黑", 9),
+            fg="#00f2fe",
+            bg="#333",
+            wraplength=160,
+            justify="left"
+        )
+        self.status_label.pack(side="bottom", pady=10)
+
+    # ==========================================
+    # 隐藏式自定义地图读取
+    # ==========================================
+    def get_custom_map_from_code(self):
+        """从代码配置区读取手动地图；若配置非法则抛出异常"""
+        required_keys = ["mud", "wumpus", "gold", "pit"]
+        for key in required_keys:
+            if key not in CUSTOM_MAP:
+                raise ValueError(f"CUSTOM_MAP 缺少键：{key}")
+
+        mud = list(CUSTOM_MAP["mud"])
+        wumpus = list(CUSTOM_MAP["wumpus"])
+        gold = list(CUSTOM_MAP["gold"])
+        pit = list(CUSTOM_MAP["pit"])
+
+        all_positions = {
+            "mud": mud,
+            "wumpus": wumpus,
+            "gold": gold,
+            "pit": pit
+        }
+
+        for name, pos in all_positions.items():
+            if len(pos) != 2:
+                raise ValueError(f"{name} 坐标格式错误，应为 [x, y]")
+            if not (0 <= pos[0] < 4 and 0 <= pos[1] < 4):
+                raise ValueError(f"{name} 坐标越界：{pos}，合法范围是 0~3")
+
+        for name, pos in all_positions.items():
+            if pos == [0, 0]:
+                raise ValueError(f"{name} 不能放在起点 [0, 0]")
+
+        if wumpus == pit:
+            raise ValueError("wumpus 和 pit 不能在同一个格子")
+
+        if gold == wumpus or gold == pit:
+            raise ValueError("gold 不能与 wumpus 或 pit 重合")
+
+        return mud, wumpus, gold, [pit]
+
+    # ==========================================
+    # 3. 游戏核心逻辑
+    # ==========================================
+    def init_game(self):
+        """ 初始化地图与知识库：优先使用代码中手动设置的地图，否则随机生成 """
+        self.player_pos = [0, 0]
+        self.has_gold = False
+        self.visited = set([(0, 0)])
+        self.game_over = False
+        self.show_all = False
+        self.turn_count = 0
+
+        self.kb_map = {
+            (x, y): {
+                "safe": False,
+                "p_pit": self.pit_prob,
+                "p_wumpus": self.wumpus_prob,
+                "p_safe": 1.0 - self.pit_prob - self.wumpus_prob
+            }
+            for x in range(4) for y in range(4)
+        }
+
+        if USE_CUSTOM_MAP:
+            try:
+                self.mud_pos, self.wumpus_pos, self.gold_pos, self.pit_pos = self.get_custom_map_from_code()
+            except ValueError as e:
+                messagebox.showwarning("地图配置错误", f"代码中的 CUSTOM_MAP 配置有误，将自动改为随机地图。\n\n原因：{e}")
+                random.seed()
+
+                mud_candidates = [[x, y] for x in range(4) for y in range(4) if [x, y] != [0, 0]]
+                self.mud_pos = random.choice(mud_candidates)
+
+                coords = [(x, y) for x in range(4) for y in range(4) if (x, y) != (0, 0)]
+                random.shuffle(coords)
+                self.wumpus_pos = list(coords.pop())
+                self.gold_pos = list(coords.pop())
+                self.pit_pos = [list(coords.pop())]
+        else:
+            random.seed()
+
+            mud_candidates = [[x, y] for x in range(4) for y in range(4) if [x, y] != [0, 0]]
+            self.mud_pos = random.choice(mud_candidates)
+
+            coords = [(x, y) for x in range(4) for y in range(4) if (x, y) != (0, 0)]
+            random.shuffle(coords)
+            self.wumpus_pos = list(coords.pop())
+            self.gold_pos = list(coords.pop())
+            self.pit_pos = [list(coords.pop())]
+
+        self.update_kb()
+        self.update_board()
+
+    def reset_game(self):
+        self.init_game()
+        self.turn_label.config(text="当前代价: 0")
+        self.status_label.config(text="局面已重置...", fg="#00ff00")
+
+    def move(self, dx, dy):
+        if self.game_over:
+            return False
+
+        nx, ny = self.player_pos[0] + dx, self.player_pos[1] + dy
+
+        if 0 <= nx < 4 and 0 <= ny < 4:
+            cost = 5 if [nx, ny] == self.mud_pos else 1
+            self.turn_count += cost
+            self.turn_label.config(text=f"当前代价: {self.turn_count}")
+
+            self.player_pos = [nx, ny]
+            self.visited.add((nx, ny))
+
+            if self.has_gold:
+                self.gold_pos = [nx, ny]
+
+            self.update_kb()
+            self.update_board()
+            return True
+        return False
+
+    def human_key_handler(self, key):
+        """ 键盘处理函数已禁用，保留接口 """
+        pass
+
+    def check_state(self):
+        px, py = self.player_pos
+        if [px, py] == self.wumpus_pos:
+            self.trigger_end("💀 你被怪兽吃掉了！")
+        elif [px, py] in self.pit_pos:
+            self.trigger_end("🕳️ 你掉进了黑洞！")
+        elif [px, py] == self.gold_pos and not self.has_gold:
+            self.has_gold = True
+            self.status_label.config(text="拿到金子！规划返程。", fg="#FFD700")
+            self.update_board()
+        elif self.has_gold and [px, py] == [0, 0]:
+            self.trigger_end("🏆 成功带回金子！")
+
+    def trigger_end(self, msg):
+        self.game_over = True
+        self.show_all = True
+        self.update_board()
+        self.root.update()
+        messagebox.showinfo("游戏结束", f"{msg}\n最终代价: {self.turn_count}")
+        self.reset_game()
+
+    # ==========================================
+    # 4. 通用辅助函数
+    # ==========================================
+    def get_adjacent(self, x, y):
+        return [
+            (x + dx, y + dy)
+            for dx, dy in [(0, 1), (0, -1), (1, 0), (-1, 0)]
+            if 0 <= x + dx < 4 and 0 <= y + dy < 4
+        ]
+
+    def is_adjacent(self, a, b):
+        return abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1
+
+    def update_kb(self):
+        self.update_kb_probability()
+
+    # ==========================================
+    # 5. 概率智能体部分
+    # ==========================================
+    def enumerate_consistent_worlds(self):
+        """
+        枚举所有与当前已访问感知一致的世界：
+        世界 = (pit位置, wumpus位置)，且二者不同。
+        """
+        unknown_cells = [(x, y) for x in range(4) for y in range(4) if (x, y) not in self.visited]
+        consistent_worlds = []
+
+        if len(unknown_cells) < 2:
+            return consistent_worlds
+
+        for pit_cell in unknown_cells:
+            for wumpus_cell in unknown_cells:
+                if pit_cell == wumpus_cell:
+                    continue
+
+                ok = True
+                for vx, vy in self.visited:
+                    percepts = self.get_percepts(vx, vy)
+
+                    observed_breeze = "微风" in percepts
+                    observed_stench = "臭气" in percepts
+
+                    predicted_breeze = self.is_adjacent((vx, vy), pit_cell)
+                    predicted_stench = self.is_adjacent((vx, vy), wumpus_cell)
+
+                    if observed_breeze != predicted_breeze:
+                        ok = False
+                        break
+                    if observed_stench != predicted_stench:
+                        ok = False
+                        break
+
+                if ok:
+                    consistent_worlds.append((pit_cell, wumpus_cell))
+
+        return consistent_worlds
+
+    def basic_prob_fallback(self):
+        """
+        极端情况下的一层回退：
+        若一致世界枚举为空，则基于“无微风/无臭气”的确定信息做保守估计。
+        """
+        unknown_cells = [(x, y) for x in range(4) for y in range(4) if (x, y) not in self.visited]
+
+        for pos in self.kb_map:
+            if pos in self.visited:
+                self.kb_map[pos]["p_pit"] = 0.0
+                self.kb_map[pos]["p_wumpus"] = 0.0
+                self.kb_map[pos]["p_safe"] = 1.0
+                self.kb_map[pos]["safe"] = True
+            else:
+                self.kb_map[pos]["p_pit"] = 1.0 / max(1, len(unknown_cells))
+                self.kb_map[pos]["p_wumpus"] = 1.0 / max(1, len(unknown_cells))
+                self.kb_map[pos]["safe"] = False
+
+        impossible_pit = set()
+        impossible_wumpus = set()
+        for vx, vy in self.visited:
+            percepts = self.get_percepts(vx, vy)
+            adj = self.get_adjacent(vx, vy)
+            if "微风" not in percepts:
+                impossible_pit.update(adj)
+            if "臭气" not in percepts:
+                impossible_wumpus.update(adj)
+
+        pit_candidates = [c for c in unknown_cells if c not in impossible_pit]
+        wumpus_candidates = [c for c in unknown_cells if c not in impossible_wumpus]
+
+        for pos in unknown_cells:
+            self.kb_map[pos]["p_pit"] = 1.0 / len(pit_candidates) if pos in pit_candidates and pit_candidates else 0.0
+            self.kb_map[pos]["p_wumpus"] = 1.0 / len(wumpus_candidates) if pos in wumpus_candidates and wumpus_candidates else 0.0
+
+            p_safe = max(0.0, 1.0 - self.kb_map[pos]["p_pit"] - self.kb_map[pos]["p_wumpus"])
+            self.kb_map[pos]["p_safe"] = p_safe
+            self.kb_map[pos]["safe"] = (self.kb_map[pos]["p_pit"] == 0.0 and self.kb_map[pos]["p_wumpus"] == 0.0)
+
+    def update_kb_probability(self):
+        """
+        概率版知识库更新：
+        1. 当前已访问格一定安全
+        2. 枚举所有与已知感知一致的可能世界
+        3. 用频率近似后验概率
+        """
+        for pos in self.kb_map:
+            if pos in self.visited:
+                self.kb_map[pos]["p_pit"] = 0.0
+                self.kb_map[pos]["p_wumpus"] = 0.0
+                self.kb_map[pos]["p_safe"] = 1.0
+                self.kb_map[pos]["safe"] = True
+            else:
+                self.kb_map[pos]["safe"] = False
+
+        worlds = self.enumerate_consistent_worlds()
+
+        if not worlds:
+            self.basic_prob_fallback()
+            return
+
+        total = len(worlds)
+
+        for pos in self.kb_map:
+            if pos in self.visited:
+                continue
+
+            pit_count = sum(1 for pit_cell, _ in worlds if pit_cell == pos)
+            wumpus_count = sum(1 for _, wumpus_cell in worlds if wumpus_cell == pos)
+
+            p_pit = pit_count / total
+            p_wumpus = wumpus_count / total
+            p_safe = max(0.0, 1.0 - p_pit - p_wumpus)
+
+            self.kb_map[pos]["p_pit"] = p_pit
+            self.kb_map[pos]["p_wumpus"] = p_wumpus
+            self.kb_map[pos]["p_safe"] = p_safe
+            self.kb_map[pos]["safe"] = (p_pit == 0.0 and p_wumpus == 0.0)
+
+    def cell_danger(self, pos):
+        """危险度 = 掉坑概率 + 遇怪概率"""
+        data = self.kb_map[pos]
+        return min(1.0, data["p_pit"] + data["p_wumpus"])
+
+    def choose_probability_target(self, start):
+        """
+        概率版目标选择策略（简化版）：
+        1. 若已有金子，则返回起点
+        2. 优先探索已知安全的未访问 frontier
+        3. 若没有绝对安全格，则选择“风险最小 + 距离最近”的 frontier
+        4. 如果有多个并列最优候选，则等概率随机选一个
+        """
+        if self.has_gold:
+            return (0, 0)
+
+        unvisited = [pos for pos in self.kb_map if pos not in self.visited]
+        if not unvisited:
+            return (0, 0)
+
+        frontier = [
+            pos for pos in unvisited
+            if any(n in self.visited for n in self.get_adjacent(*pos))
+        ]
+        candidates = frontier if frontier else unvisited
+
+        safe_candidates = [pos for pos in candidates if self.kb_map[pos]["safe"]]
+        if safe_candidates:
+            best_dist = min(abs(p[0] - start[0]) + abs(p[1] - start[1]) for p in safe_candidates)
+            best_list = [
+                p for p in safe_candidates
+                if abs(p[0] - start[0]) + abs(p[1] - start[1]) == best_dist
+            ]
+            return random.choice(best_list)
+
+        min_risk = min(round(self.cell_danger(p), 6) for p in candidates)
+        risk_best = [p for p in candidates if round(self.cell_danger(p), 6) == min_risk]
+
+        best_dist = min(abs(p[0] - start[0]) + abs(p[1] - start[1]) for p in risk_best)
+        dist_best = [
+            p for p in risk_best
+            if abs(p[0] - start[0]) + abs(p[1] - start[1]) == best_dist
+        ]
+
+        return random.choice(dist_best)
+
+    def estimate_step_cost(self, next_pos):
+        """
+        估计走入 next_pos 的代价：
+        - 基础移动代价：普通格1，已知泥地5
+        - 风险代价：危险度越高，罚分越大
+        """
+        base_cost = 5 if (next_pos in self.visited and list(next_pos) == self.mud_pos) else 1
+        risk_penalty = 25 * self.cell_danger(next_pos)
+        return base_cost + risk_penalty
+
+    def find_prob_path(self, start, target):
+        """
+        概率版路径规划：
+        使用 A*，但把“危险概率”折算进路径代价。
+        """
+        if start == target:
+            return [start]
+
+        frontier = []
+        heapq.heappush(frontier, (0, 0, start, [start]))
+        best_g = {start: 0}
+
+        while frontier:
+            _, g_score, curr, path = heapq.heappop(frontier)
+
+            if curr == target:
+                return path
+
+            neighbors = self.get_adjacent(*curr)
+            random.shuffle(neighbors)
+
+            for neighbor in neighbors:
+                if neighbor not in self.visited and self.cell_danger(neighbor) >= 0.999 and neighbor != target:
+                    continue
+
+                new_g = g_score + self.estimate_step_cost(neighbor)
+
+                if neighbor not in best_g or new_g < best_g[neighbor]:
+                    best_g[neighbor] = new_g
+                    h = abs(neighbor[0] - target[0]) + abs(neighbor[1] - target[1])
+                    f = new_g + h
+                    heapq.heappush(frontier, (f, new_g, neighbor, path + [neighbor]))
+
+        return None
+
+    def emergency_step(self):
+        """
+        当路径规划失败时，保底走法：
+        从相邻格中选最安全的一个。
+        """
+        start = tuple(self.player_pos)
+        neighbors = self.get_adjacent(*start)
+        if not neighbors:
+            return None
+
+        neighbors.sort(
+            key=lambda p: (
+                round(self.cell_danger(p), 6),
+                0 if p in self.visited else 1,
+                abs(p[0]) + abs(p[1])
+            )
+        )
+        return neighbors[0]
+
+    def run_ai_probability(self):
+        """概率智能体决策"""
+        if self.game_over:
+            return
+
+        start = tuple(self.player_pos)
+        self.update_kb_probability()
+
+        target = self.choose_probability_target(start)
+        path = self.find_prob_path(start, target)
+
+        if path and len(path) > 1:
+            next_step = path[1]
+            risk = self.cell_danger(next_step)
+            self.status_label.config(
+                text=f"下一步: {next_step}",
+                fg="#00f2fe"
+            )
+            dx, dy = next_step[0] - start[0], next_step[1] - start[1]
+            self.move(dx, dy)
+            self.root.after(100, self.check_state)
+            return
+
+        fallback = self.emergency_step()
+        if fallback is not None and fallback != start:
+            risk = self.cell_danger(fallback)
+            self.status_label.config(
+                text=f"未找到完整路径，执行保底决策\n下一步: {fallback}\n风险估计: {risk:.2f}",
+                fg="#ff9900"
+            )
+            dx, dy = fallback[0] - start[0], fallback[1] - start[1]
+            self.move(dx, dy)
+            self.root.after(100, self.check_state)
+        else:
+            self.status_label.config(text="概率智能体：暂时无法决策", fg="red")
+
+    def run_ai(self):
+        self.run_ai_probability()
+
+    # ==========================================
+    # 6. 画面渲染
+    # ==========================================
+    def risk_color(self, risk):
+        if risk <= 0.01:
+            return "#00ff88"
+        if risk <= 0.30:
+            return "#b8ff5a"
+        if risk <= 0.60:
+            return "#ffd166"
+        return "#ff6b6b"
+
+    def update_board(self):
+        self.canvas.delete("all")
+        cs = 100
+
+        for i in range(4):
+            for j in range(4):
+                x1, y1 = i * cs, (3 - j) * cs
+                pos = (i, j)
+
+                if pos in self.visited or self.show_all:
+                    bg = "#3d3d1a" if [i, j] == self.mud_pos else ("#2d2d2d" if pos in self.visited else "#3d1a1a")
+                    self.canvas.create_rectangle(x1, y1, x1 + cs, y1 + cs, fill=bg, outline="#444")
+
+                    if [i, j] == self.mud_pos:
+                        self.canvas.create_text(x1 + 85, y1 + 15, text="泥", fill="orange", font=("Arial", 8))
+
+                    if [i, j] == self.wumpus_pos:
+                        self.draw_wumpus(x1, y1)
+                    elif [i, j] in self.pit_pos:
+                        self.draw_pit(x1, y1)
+
+                    if [i, j] == self.gold_pos:
+                        self.canvas.create_text(x1 + 50, y1 + 50, text="💰", font=("微软雅黑", 28))
+                else:
+                    self.canvas.create_rectangle(x1, y1, x1 + cs, y1 + cs, fill="#121212", outline="#222")
+
+                if not self.show_all and pos not in self.visited:
+                    data = self.kb_map[pos]
+                    frontier = any(n in self.visited for n in self.get_adjacent(i, j))
+
+                    if data["safe"]:
+                        self.canvas.create_oval(x1 + 45, y1 + 45, x1 + 55, y1 + 55, fill="#00ff00", outline="")
+                    elif frontier:
+                        risk = self.cell_danger(pos)
+                        color = self.risk_color(risk)
+                        self.canvas.create_text(
+                            x1 + 50, y1 + 44,
+                            text=f"{risk:.2f}",
+                            fill=color,
+                            font=("Arial", 12, "bold")
+                        )
+                        self.canvas.create_text(
+                            x1 + 50, y1 + 65,
+                            text=f"坑{data['p_pit']:.2f} 兽{data['p_wumpus']:.2f}",
+                            fill="#bbbbbb",
+                            font=("Arial", 8)
+                        )
+
+                if [i, j] == self.player_pos:
+                    self.canvas.create_oval(x1 + 25, y1 + 25, x1 + 75, y1 + 75, outline="#00f2fe", width=4)
+
+        cp = self.get_percepts(*self.player_pos)
+        self.info_label.config(text=" | ".join(cp) if cp else "无")
+
+    def draw_wumpus(self, x, y):
+        self.canvas.create_oval(x + 20, y + 30, x + 80, y + 90, fill="#7cfc00", outline="#55a500", width=2)
+
+    def draw_pit(self, x, y):
+        self.canvas.create_oval(x + 25, y + 25, x + 75, y + 75, fill="black", outline="#4b0082", width=2)
+
+    def get_percepts(self, x, y):
+        p = []
+        if abs(x - self.wumpus_pos[0]) + abs(y - self.wumpus_pos[1]) == 1:
+            p.append("臭气")
+        if any(abs(x - pit[0]) + abs(y - pit[1]) == 1 for pit in self.pit_pos):
+            p.append("微风")
+        if [x, y] == self.gold_pos and not self.has_gold:
+            p.append("闪光")
+        if abs(x - self.mud_pos[0]) + abs(y - self.mud_pos[1]) == 1:
+            p.append("土味")
+        return p
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    root.resizable(False, False)
+
+    root.update_idletasks()
+    w, h = 640, 420
+    x = (root.winfo_screenwidth() // 2) - (w // 2)
+    y = (root.winfo_screenheight() // 2) - (h // 2)
+    root.geometry(f"+{x}+{y}")
+
+    game = WumpusWorld(root)
+    root.mainloop()

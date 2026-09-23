@@ -1,0 +1,597 @@
+{
+  "book": "电子工程物理基础",
+  "code": "EEPHY",
+  "source_pdf": "C:/Users/puppy/QSYNC/浙大/课程/信息电子学院物理基础/2026-2027/电子工程物理基础第3版_14314869.pdf",
+  "stats": {
+    "chunks": 210,
+    "sections": 40,
+    "chars": 262090,
+    "formulas": 555,
+    "figures": 185,
+    "pages": [
+      1,
+      209
+    ]
+  },
+  "toc": [
+    {
+      "title": "第1章微观粒子的状态",
+      "level": 1,
+      "page": 9,
+      "label_page": 10,
+      "src_page": 9,
+      "fs_ratio": 1.64
+    },
+    {
+      "title": "1.1.2微观粒子的发现",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 10
+    },
+    {
+      "title": "1.2单个微观粒子的状态",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 15
+    },
+    {
+      "title": "1.2.1微观粒子和运动方程",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 16
+    },
+    {
+      "title": "1.2.2波态和物理量",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 19
+    },
+    {
+      "title": "1.2.3势阱模型",
+      "label_page": null,
+      "level": 3,
+      "src_page": 6,
+      "page": 23
+    },
+    {
+      "title": "1.2.4谐振子模型",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 26
+    },
+    {
+      "title": "1.2.5氢原子模型",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 28
+    },
+    {
+      "title": "1.2.6势垒模型",
+      "label_page": null,
+      "level": 3,
+      "src_page": 6,
+      "page": 32
+    },
+    {
+      "title": "1.2.7微扰问题",
+      "label_page": null,
+      "level": 3,
+      "src_page": 6,
+      "page": 33
+    },
+    {
+      "title": "1.3大量微观粒子的状态",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 35
+    },
+    {
+      "title": "1.3.1经典统计分析原理",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 36
+    },
+    {
+      "title": "1.3.2麦克斯韦一玻尔兹曼分布",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 38
+    },
+    {
+      "title": "问题与习题",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 42
+    },
+    {
+      "title": "第2章晶体中原子的状态",
+      "level": 1,
+      "page": 43,
+      "label_page": 44,
+      "src_page": 43,
+      "fs_ratio": 1.74
+    },
+    {
+      "title": "2.1固体原子的结合",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 43
+    },
+    {
+      "title": "2.1.2：原子间的键",
+      "label_page": null,
+      "level": 3,
+      "src_page": 6,
+      "page": 45
+    },
+    {
+      "title": "2.2晶体原子的排列",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 47
+    },
+    {
+      "title": "2.2.1晶体和非晶体",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 47
+    },
+    {
+      "title": "2.2.2晶体的几何结构",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 48
+    },
+    {
+      "title": "2.2.3晶体的物理结构",
+      "label_page": null,
+      "level": 3,
+      "src_page": 6,
+      "page": 54
+    },
+    {
+      "title": "2.2.4晶体的倒易结构",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 56
+    },
+    {
+      "title": "2.3晶体原子的振动",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 61
+    },
+    {
+      "title": "3.1原子序列的运动",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 61
+    },
+    {
+      "title": "2.3.2简单晶格的格波",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 62
+    },
+    {
+      "title": "2.3.3复式晶格的格波",
+      "label_page": null,
+      "level": 1,
+      "src_page": 6,
+      "page": 66
+    },
+    {
+      "title": "2.4声子",
+      "label_page": null,
+      "level": 2,
+      "src_page": 6,
+      "page": 69
+    },
+    {
+      "title": "从格波到声子",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 69
+    },
+    {
+      "title": "2.4.2声子气的统计分布",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 73
+    },
+    {
+      "title": "第3章晶体中的大量电子",
+      "level": 1,
+      "page": 82,
+      "label_page": 83,
+      "src_page": 82,
+      "fs_ratio": 1.62
+    },
+    {
+      "title": "3.1.1多体模型",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 82
+    },
+    {
+      "title": "3.1大量电子的运动",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 82
+    },
+    {
+      "title": "3.2.1自由电子气的统计分布",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 84
+    },
+    {
+      "title": "3.2自由电子气",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 84
+    },
+    {
+      "title": "3.2.3固体的统计性质",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 88
+    },
+    {
+      "title": "3.3.1布洛赫电子与能带图",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 90
+    },
+    {
+      "title": "3.3周期势场下的电子气",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 90
+    },
+    {
+      "title": "3.3.2近自由电子与禁带",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 94
+    },
+    {
+      "title": "3.3.3紧束缚电子与允带",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 96
+    },
+    {
+      "title": "3.4.1固体中电子的概念",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 102
+    },
+    {
+      "title": "3.4外界作用下的电子",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 102
+    },
+    {
+      "title": "3.4.2固体中电子的运动",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 108
+    },
+    {
+      "title": "4.3固体的导电性",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 111
+    },
+    {
+      "title": "第4章半导体电流理论",
+      "level": 1,
+      "page": 118,
+      "label_page": 119,
+      "src_page": 118,
+      "fs_ratio": 1.69
+    },
+    {
+      "title": "4.1.1晶格和能带",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 118
+    },
+    {
+      "title": "4.1半导体常识",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 118
+    },
+    {
+      "title": "4.1.2电子和空穴",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 120
+    },
+    {
+      "title": "4.1.3半导体术语",
+      "label_page": null,
+      "level": 3,
+      "src_page": 7,
+      "page": 124
+    },
+    {
+      "title": "4.2.1本征半导体",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 129
+    },
+    {
+      "title": "4.2热平衡",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 129
+    },
+    {
+      "title": "4.2.2浅能级杂质半导体",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 130
+    },
+    {
+      "title": "4.2.3其他掺杂情况",
+      "label_page": null,
+      "level": 3,
+      "src_page": 7,
+      "page": 134
+    },
+    {
+      "title": "4.3.1跃迁常识",
+      "label_page": null,
+      "level": 1,
+      "src_page": 7,
+      "page": 136
+    },
+    {
+      "title": "4.3产生-复合",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 136
+    },
+    {
+      "title": "4.3.2受激产生",
+      "label_page": null,
+      "level": 2,
+      "src_page": 7,
+      "page": 139
+    },
+    {
+      "title": "4.3.3自发复合",
+      "label_page": null,
+      "level": 3,
+      "src_page": 7,
+      "page": 140
+    },
+    {
+      "title": "近经典粒子气",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 144
+    },
+    {
+      "title": "4.4.2漂移电流",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 147
+    },
+    {
+      "title": "4.4.3扩散电流",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 150
+    },
+    {
+      "title": "4.5连续性运动",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 152
+    },
+    {
+      "title": "4.5.1连续性方程",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 152
+    },
+    {
+      "title": "4.5.2多子和少子电流",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 154
+    },
+    {
+      "title": "4.5.3稳态综合运动",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 157
+    },
+    {
+      "title": "4.5.5温度和强电场效应",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 165
+    },
+    {
+      "title": "第5章半导体结构理论",
+      "label_page": null,
+      "level": 1,
+      "src_page": null,
+      "page": 175
+    },
+    {
+      "title": "5.1材料",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 175
+    },
+    {
+      "title": "5.1.1无机体材料",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 175
+    },
+    {
+      "title": "5.1.2有机体材料",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 178
+    },
+    {
+      "title": "5.1.3低维材料",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 181
+    },
+    {
+      "title": "5.2.1基本结构",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 186
+    },
+    {
+      "title": "5.2.2常规特性",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 188
+    },
+    {
+      "title": "5.3异质结",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 193
+    },
+    {
+      "title": "5.3.1基本结构",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 194
+    },
+    {
+      "title": "5.3.2优异特性",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 194
+    },
+    {
+      "title": "5.1基本结构",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 194
+    },
+    {
+      "title": "5.4.1基本结构",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 194
+    },
+    {
+      "title": "5.4.2肖特基接触",
+      "label_page": null,
+      "level": 2,
+      "src_page": 8,
+      "page": 197
+    },
+    {
+      "title": "5.4.3欧姆接触",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 197
+    },
+    {
+      "title": "5.5.2介质电荷",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 199
+    },
+    {
+      "title": "5.5.3表面态",
+      "label_page": null,
+      "level": 3,
+      "src_page": 8,
+      "page": 200
+    },
+    {
+      "title": "附录A常用物理参数",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 207
+    },
+    {
+      "title": "参考文献",
+      "label_page": null,
+      "level": 1,
+      "src_page": 8,
+      "page": 208
+    }
+  ],
+  "generator": "textbook_kb"
+}

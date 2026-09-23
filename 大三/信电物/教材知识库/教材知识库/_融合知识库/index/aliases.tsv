@@ -1,0 +1,54 @@
+# 自动抽取的中英别名（canonical	alias1,alias2）
+# 由 build_index.py 生成
+二极管	pn junction diode
+产生电流	generation current,generationcurrent
+倒格矢	reciprocal lattice vector
+允带	allowed energy band,allowedenergyband
+元素半导体	elemental semiconductor
+光子	photon
+光电流	photo current,photocurrent
+光致发光	photo luminescence,photoluminescence
+半导体	semiconductor
+半导体场效应晶体管	mosfet
+原胞	primitive cell,primitivecell
+双极晶体管	bjt
+发光	luminescence
+发光二极管	led
+吸收系数	absorption coefficient
+场效应晶体管	fet
+复合电流	recombination current
+微机电系统	mems
+德拜	Van derWaals-Debye
+截止频率	cutoff frequency,kn cutofffrequency
+扩散	diffusion
+扩散电流	diffusion current,diffusioncurrent
+扩散系数	diffusion coefficient
+效状态密度	effectivedensityof states
+晶格	lattice
+晶格散射	lattice scattering,latticescattering
+晶胞	unit cell,unitcell
+欧姆接触	ohmic contact,ohmiccontact
+氧化物	oxide
+漂移	drift
+漂移电流	drift current,driftcurrent
+漂移速度	drift velocity,driftvelocity
+狄拉克	dirac
+电子的有效质量	electron effective mass
+电导率	conductivity
+电阻率	resistivity
+界面态	interface state,interfacestate
+空穴	hole
+空穴的有效质量	hole effective mass,holeeffectivemass
+耗尽区	i depletion region,idepletionregion
+表面散射	surface scattering,surfacescattering
+衬底	substrate
+费米能级	fermi energy,fermienergy
+赛茨单胞	Wigner-Seitz cell
+载流子的产生	carrier generation,carriergeneration
+载流子的复合	carrier recombination
+辐射复合	radiative recombination
+迁移率	mobility
+量子态	quantum state,quantumstate
+隧道效应	tunneling
+非本征半导体	N extrinsicsemiconductor
+高电子迁移率晶体管	hemt
