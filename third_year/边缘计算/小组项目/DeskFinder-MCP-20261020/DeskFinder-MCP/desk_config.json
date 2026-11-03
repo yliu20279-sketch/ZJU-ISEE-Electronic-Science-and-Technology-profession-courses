@@ -1,0 +1,13 @@
+{
+  "database_path": "",
+  "class_aliases": {
+    "钥匙": "key",
+    "钥匙串": "key",
+    "keys": "key",
+    "书": "book",
+    "书本": "book",
+    "书籍": "book",
+    "books": "book"
+  }
+}
+

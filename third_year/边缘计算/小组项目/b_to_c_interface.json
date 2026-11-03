@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "b_to_c_interface.json",
+  "title": "B to C MCP Query Interface",
+  "description": "成员 C 的 MCP 工具读取成员 B 所维护对象状态时使用的请求与响应接口。find_object 查询不到历史记录时 object 为 null；list_objects 无结果时 objects 为空数组。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tools"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["find_object", "list_objects"],
+      "properties": {
+        "find_object": {
+          "$ref": "#/$defs/find_object_tool"
+        },
+        "list_objects": {
+          "$ref": "#/$defs/list_objects_tool"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "position": {
+      "type": ["string", "null"],
+      "enum": [
+        "TOP_LEFT",
+        "TOP_CENTER",
+        "TOP_RIGHT",
+        "CENTER_LEFT",
+        "CENTER",
+        "CENTER_RIGHT",
+        "BOTTOM_LEFT",
+        "BOTTOM_CENTER",
+        "BOTTOM_RIGHT",
+        null
+      ]
+    },
+    "occluder": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["object_id", "class_name"],
+      "properties": {
+        "object_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*_[0-9]+$"
+        },
+        "class_name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        }
+      }
+    },
+    "object_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_id",
+        "class_name",
+        "state",
+        "position",
+        "last_position",
+        "last_seen",
+        "occluded_by",
+        "confidence",
+        "state_reason"
+      ],
+      "properties": {
+        "object_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*_[0-9]+$"
+        },
+        "class_name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "state": {
+          "type": "string",
+          "enum": ["VISIBLE", "OCCLUDED", "LOST"]
+        },
+        "position": {
+          "$ref": "#/$defs/position",
+          "description": "仅在能够确认当前位置时填写；OCCLUDED 或 LOST 时应为 null。"
+        },
+        "last_position": {
+          "$ref": "#/$defs/position"
+        },
+        "last_seen": {
+          "type": "number",
+          "minimum": 0,
+          "description": "该对象最后一次被视觉检测到的 Unix 时间戳，单位为秒。"
+        },
+        "occluded_by": {
+          "$ref": "#/$defs/occluder"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "当前状态的可信度；不是经过统计校准的概率时，调用方不得按严格概率解释。"
+        },
+        "state_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Z][A-Z0-9_]*$"
+        }
+      }
+    },
+    "find_object_tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_schema", "response_schema", "examples"],
+      "properties": {
+        "request_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["class_name"],
+          "properties": {
+            "class_name": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          }
+        },
+        "response_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["object"],
+          "properties": {
+            "object": {
+              "anyOf": [
+                { "$ref": "#/$defs/object_state" },
+                { "type": "null" }
+              ]
+            }
+          }
+        },
+        "examples": {
+          "type": "object"
+        }
+      }
+    },
+    "list_objects_tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_schema", "response_schema", "examples"],
+      "properties": {
+        "request_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "include_non_visible": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "response_schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["objects"],
+          "properties": {
+            "objects": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/object_state"
+              }
+            }
+          }
+        },
+        "examples": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "schema_version": "1.0",
+  "tools": {
+    "find_object": {
+      "request_schema": {
+        "class_name": "key"
+      },
+      "response_schema": {
+        "object": {
+          "object_id": "key_01",
+          "class_name": "key",
+          "state": "OCCLUDED",
+          "position": null,
+          "last_position": "CENTER_RIGHT",
+          "last_seen": 1760000000.2,
+          "occluded_by": {
+            "object_id": "book_01",
+            "class_name": "book"
+          },
+          "confidence": 0.82,
+          "state_reason": "COVER_MOVED_OVER_LAST_POSITION"
+        }
+      },
+      "examples": {
+        "not_found_response": {
+          "object": null
+        },
+        "lost_response": {
+          "object": {
+            "object_id": "key_01",
+            "class_name": "key",
+            "state": "LOST",
+            "position": null,
+            "last_position": "CENTER_RIGHT",
+            "last_seen": 1760000000.2,
+            "occluded_by": null,
+            "confidence": 0.35,
+            "state_reason": "MISSING_TIMEOUT_WITHOUT_COVER"
+          }
+        }
+      }
+    },
+    "list_objects": {
+      "request_schema": {
+        "include_non_visible": false
+      },
+      "response_schema": {
+        "objects": [
+          {
+            "object_id": "book_01",
+            "class_name": "book",
+            "state": "VISIBLE",
+            "position": "CENTER_RIGHT",
+            "last_position": "CENTER",
+            "last_seen": 1760000001.4,
+            "occluded_by": null,
+            "confidence": 0.94,
+            "state_reason": "VISIBLE_DETECTION_MATCHED"
+          }
+        ]
+      },
+      "examples": {
+        "empty_response": {
+          "objects": []
+        }
+      }
+    }
+  }
+}

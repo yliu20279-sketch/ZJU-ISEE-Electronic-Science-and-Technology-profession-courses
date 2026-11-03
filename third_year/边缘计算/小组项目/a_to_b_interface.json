@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "a_to_b_interface.json",
+  "title": "A to B FrameResult Interface",
+  "description": "成员 A 向成员 B 传递的单帧目标检测结果。类别使用英文规范名，bbox 是像素坐标。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "frame_id",
+    "timestamp",
+    "image",
+    "detections"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "frame_id": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "单调递增的帧编号，不要求绝对连续。"
+    },
+    "timestamp": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Unix 时间戳，单位为秒。"
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "detections": {
+      "type": "array",
+      "description": "当前帧未检测到任何目标时必须为空数组。",
+      "items": {
+        "$ref": "#/$defs/detection"
+      }
+    }
+  },
+  "$defs": {
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class_name", "confidence", "bbox"],
+      "properties": {
+        "class_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-z][a-z0-9_]*$",
+          "description": "小写英文规范名，多单词使用下划线。"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bbox": {
+          "type": "array",
+          "description": "像素坐标 [x1, y1, x2, y2]，原点为图像左上角。业务校验还应保证 x1 < x2、y1 < y2 且坐标未越界。",
+          "prefixItems": [
+            { "type": "number", "minimum": 0 },
+            { "type": "number", "minimum": 0 },
+            { "type": "number", "minimum": 0 },
+            { "type": "number", "minimum": 0 }
+          ],
+          "items": false,
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "1.0",
+      "frame_id": 1024,
+      "timestamp": 1760000000.2,
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "detections": [
+        {
+          "class_name": "key",
+          "confidence": 0.89,
+          "bbox": [900, 280, 980, 340]
+        },
+        {
+          "class_name": "book",
+          "confidence": 0.94,
+          "bbox": [420, 210, 700, 520]
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "frame_id": 1025,
+      "timestamp": 1760000000.4,
+      "image": {
+        "width": 1280,
+        "height": 720
+      },
+      "detections": []
+    }
+  ]
+}

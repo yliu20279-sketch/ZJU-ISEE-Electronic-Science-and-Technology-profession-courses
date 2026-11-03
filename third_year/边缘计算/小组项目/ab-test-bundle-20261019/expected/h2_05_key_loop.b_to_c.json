@@ -1,0 +1,118 @@
+{
+  "find_object_key": {
+    "object": {
+      "object_id": "key_05",
+      "class_name": "key",
+      "state": "VISIBLE",
+      "position": "CENTER",
+      "last_position": "CENTER",
+      "last_seen": 1792410955.2155206,
+      "occluded_by": null,
+      "confidence": 0.7791,
+      "state_reason": "VISIBLE_DETECTION_MATCHED"
+    }
+  },
+  "list_objects": {
+    "objects": [
+      {
+        "object_id": "book_01",
+        "class_name": "book",
+        "state": "VISIBLE",
+        "position": "CENTER_RIGHT",
+        "last_position": "CENTER_RIGHT",
+        "last_seen": 1792410955.2155206,
+        "occluded_by": null,
+        "confidence": 0.9422,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "earphone_case_01",
+        "class_name": "earphone_case",
+        "state": "VISIBLE",
+        "position": "TOP_CENTER",
+        "last_position": "TOP_CENTER",
+        "last_seen": 1792410955.2155206,
+        "occluded_by": null,
+        "confidence": 0.8992,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "key_01",
+        "class_name": "key",
+        "state": "LOST",
+        "position": null,
+        "last_position": "BOTTOM_RIGHT",
+        "last_seen": 1792410938.5661218,
+        "occluded_by": null,
+        "confidence": 0.0,
+        "state_reason": "MISSING_TIMEOUT_WITHOUT_COVER"
+      },
+      {
+        "object_id": "key_02",
+        "class_name": "key",
+        "state": "LOST",
+        "position": null,
+        "last_position": "BOTTOM_RIGHT",
+        "last_seen": 1792410941.3407934,
+        "occluded_by": null,
+        "confidence": 0.0,
+        "state_reason": "MISSING_TIMEOUT_WITHOUT_COVER"
+      },
+      {
+        "object_id": "key_03",
+        "class_name": "key",
+        "state": "LOST",
+        "position": null,
+        "last_position": "CENTER_RIGHT",
+        "last_seen": 1792410942.1330051,
+        "occluded_by": null,
+        "confidence": 0.0,
+        "state_reason": "MISSING_TIMEOUT_WITHOUT_COVER"
+      },
+      {
+        "object_id": "key_04",
+        "class_name": "key",
+        "state": "LOST",
+        "position": null,
+        "last_position": "TOP_LEFT",
+        "last_seen": 1792410951.648648,
+        "occluded_by": null,
+        "confidence": 0.0,
+        "state_reason": "MISSING_TIMEOUT_WITHOUT_COVER"
+      },
+      {
+        "object_id": "key_05",
+        "class_name": "key",
+        "state": "VISIBLE",
+        "position": "CENTER",
+        "last_position": "CENTER",
+        "last_seen": 1792410955.2155206,
+        "occluded_by": null,
+        "confidence": 0.7791,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "mouse_01",
+        "class_name": "mouse",
+        "state": "VISIBLE",
+        "position": "CENTER_LEFT",
+        "last_position": "CENTER_LEFT",
+        "last_seen": 1792410955.2155206,
+        "occluded_by": null,
+        "confidence": 0.9214,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "phone_01",
+        "class_name": "phone",
+        "state": "VISIBLE",
+        "position": "CENTER",
+        "last_position": "CENTER",
+        "last_seen": 1792410955.2155206,
+        "occluded_by": null,
+        "confidence": 0.8522,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      }
+    ]
+  }
+}

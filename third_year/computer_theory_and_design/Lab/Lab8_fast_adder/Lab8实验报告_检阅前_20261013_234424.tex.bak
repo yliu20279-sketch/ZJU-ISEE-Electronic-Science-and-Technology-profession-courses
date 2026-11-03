@@ -1,0 +1,318 @@
+% 编译方式：XeLaTeX，两次编译；个人信息在下方空白处填写。
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{graphicx,geometry,amsmath,booktabs,tabularx,float,pdflscape}
+\usepackage[normalem]{ulem}
+\usepackage{titlesec,fancyhdr,lastpage,listings,xcolor,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\geometry{left=2.54cm,right=1.5cm,top=2.54cm,bottom=2.54cm,headheight=32pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small 实验名称：\uline{快速加法器}\quad 姓名：\uline{}\quad 学号：\uline{3240101068}}
+\fancyfoot[C]{\small 第 \thepage\ 页，共 \pageref{LastPage} 页}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small 第 \thepage\ 页，共 \pageref{LastPage} 页}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\setlength{\parindent}{2em}\setlength{\parskip}{3pt}
+\renewcommand{\baselinestretch}{1.18}
+\lstset{language=Verilog,basicstyle=\linespread{1}\ttfamily\fontsize{9pt}{10pt}\selectfont,keywordstyle=\bfseries,columns=fullflexible,keepspaces=true,breaklines=true,frame=single,numbers=left,numberstyle=\tiny,numbersep=7pt,tabsize=4,aboveskip=6pt,belowskip=6pt}
+\newcommand{\blank}{\uline{\makebox[8em]{}}}
+\begin{document}
+\thispagestyle{plain}
+\noindent\begin{minipage}[c]{0.53\textwidth}
+\includegraphics[width=4.4cm]{ZJU.jpg}\par\vspace{8pt}
+{\fontsize{26pt}{30pt}\selectfont\bfseries 实验报告}
+\end{minipage}\hfill\begin{minipage}[c]{0.42\textwidth}
+专业：电子科学与技术\\ 姓名：\\ 学号：3240101068\\ 日期：2026.10.13\\ 地点：玉泉高分子楼201
+\end{minipage}
+\par\vspace{12pt}\noindent 课程名称：\uline{计算机组成与设计}\hfill 指导老师：\uline{屈民军、唐奕}\quad 成绩：\uline{\hspace{1.5cm}}\\
+实验名称：\uline{快速加法器的设计}\hfill 实验类型：\uline{验证型}
+
+\section*{一、实验目的}
+掌握4位先行进位加法器的设计方法，利用进位选择技术构造32位加法器；熟悉模块化Verilog HDL设计与功能仿真；通过布局布线后时序仿真观察传播延迟和瞬态毛刺，理解逻辑功能正确与时序特性之间的区别。
+\section*{二、实验任务与要求}
+实验内容为Lab8任务1：采用进位选择技术设计32位加法器，时序仿真选做。本实验完成4位先行进位单元的功能仿真，以及32位进位选择加法器的功能仿真和布局布线后时序仿真。使用老师提供的\texttt{adder\_4bits\_tb.v}与\texttt{adder\_32bits\_tb.v}，保持测试文件内容不变。
+
+\section*{三、实验原理}
+\subsection*{3.1 4位先行进位加法器}
+令输入为$A_i,B_i$（$i=0,1,2,3$），定义生成信号$G_i=A_iB_i$、传播信号$P_i=A_i\oplus B_i$，输入进位为$C_0=C_{\mathrm{in}}$。逻辑关系为
+\[
+ C_{i+1}=G_i\lor(P_iC_i),\qquad S_i=P_i\oplus C_i.
+\]
+将进位递推展开后，各位进位可直接由原始输入计算，避免在RTL结构中逐位等待低位进位。最高位进位$C_4$作为输出$C_{\mathrm{out}}$。
+
+\clearpage
+\subsection*{3.2 先行进位公式与实现差异}
+\begin{align*}
+C_1&=G_0\lor P_0C_0,\\
+C_2&=G_1\lor P_1G_0\lor P_1P_0C_0,\\
+C_3&=G_2\lor P_2G_1\lor P_2P_1G_0\lor P_2P_1P_0C_0,\\
+C_4&=G_3\lor P_3G_2\lor P_3P_2G_1\lor P_3P_2P_1G_0\lor P_3P_2P_1P_0C_0.
+\end{align*}
+指导书采用$P_i=A_i\lor B_i$的定义，其和位需要结合$G_i$恢复异或项。本设计采用异或传播信号，因此直接使用$S_i=P_i\oplus C_i$；两种定义配套使用各自的和位表达式时，均可实现相同的全加器功能，不能混用。
+\subsection*{3.3 32位进位选择加法器}
+将32位划分为8个4位分块。最低分块使用一个CLA计算；其余7块各使用两个CLA，预先计算进位为0和1的两套结果，再由前一块的实际进位选择正确结果。
+\[
+R_j^{(0)}=\{0,A_{4j+3:4j}\}+\{0,B_{4j+3:4j}\},\quad
+R_j^{(1)}=R_j^{(0)}+1,
+\]
+\[
+\{c_{j+1},S_{4j+3:4j}\}=c_j?R_j^{(1)}:R_j^{(0)},\quad j=1,\ldots,7.
+\]
+每套结果均为5位，包含4位和与1位进位。预计算缩短了等待进位后再做加法的过程，但实际进位仍要经过分块之间的选择链。
+\section*{四、实验方案设计与参数计算}
+\subsection*{4.1 实验方案总体设计}
+顶层\texttt{adder\_32bits}封装\texttt{carry\_select\_32bit}，4位顶层\texttt{adder\_4bits}封装\texttt{cla\_4bit}。封装仅适配老师测试文件要求的端口名称，不改变加法逻辑。所有组合结果使用连续赋值；输入为$a,b,ci$，输出为$s,co$。
+\subsection*{4.2 各功能电路设计与计算}
+32位设计在RTL层面实例化$1+7\times2=15$个4位CLA和7个5位二选一选择器。这个数量是设计层次的实例数，不能直接等同于综合后的LUT数量。没有寄存器与时钟端口，因而本设计为组合电路。
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+模块 & 数据宽度 & 作用\\\midrule
+\texttt{cla\_4bit} & 4位输入，5位结果 & 展开的先行进位逻辑\\
+\texttt{mux2} & 参数\texttt{WIDTH=5} & 同时选择和位与进位\\
+\texttt{carry\_select\_32bit} & 32位输入，33位结果 & 8分块进位选择\\
+\texttt{adder\_4bits / adder\_32bits} & 4位 / 32位 & 测试文件接口适配\\\bottomrule
+\end{tabular}\end{center}
+
+\clearpage
+
+\section*{五、实验仪器设备}
+装有Vivado 2017.4与ModelSim SE-64 2020.4的Windows计算机；Vivado工程目标器件为Kintex-7 \texttt{xc7k70tfbv676-1}。本报告记录软件仿真结果，未将其表述为开发板实测结果。
+\section*{六、实验步骤、调试过程、实验数据记录}
+\subsection*{6.1 实施步骤}
+先编写4位CLA及接口封装，使用老师4位测试文件进行功能仿真；再编写\texttt{mux2}和32位进位选择模块，使用老师32位测试文件核对输出。之后在Vivado中综合、布局布线，运行布局布线后时序仿真，由ModelSim载入实现网表和SDF延迟文件，比较稳定输出，并观察输入改变后的瞬态过程。
+
+\clearpage
+\subsection*{6.2 Verilog HDL设计代码：4位CLA与接口}
+下列代码来自本实验工程的实际设计文件，省略文件头注释；进位下标与第3节公式一致。
+\begin{lstlisting}
+`timescale 1ns / 1ps
+module cla_4bit(
+    input  [3:0] A,
+    input  [3:0] B,
+    input        Cin,
+    output [3:0] Sum,
+    output       Cout
+);
+wire [3:0] P, G;
+wire [4:0] C;
+assign P = A ^ B;
+assign G = A & B;
+assign C[0] = Cin;
+assign C[1] = G[0] | (P[0] & C[0]);
+assign C[2] = G[1] |
+              (P[1] & G[0]) |
+              (P[1] & P[0] & Cin);
+assign C[3] = G[2] |
+              (P[2] & G[1]) |
+              (P[2] & P[1] & G[0]) |
+              (P[2] & P[1] & P[0] & Cin);
+assign C[4] = G[3] |
+              (P[3] & G[2]) |
+              (P[3] & P[2] & G[1]) |
+              (P[3] & P[2] & P[1] & G[0]) |
+              (P[3] & P[2] & P[1] & P[0] & Cin);
+assign Sum = P ^ C[3:0];
+assign Cout = C[4];
+endmodule
+\end{lstlisting}
+\begin{lstlisting}
+`timescale 1ns / 1ps
+module adder_4bits(
+    input  [3:0] a,
+    input  [3:0] b,
+    input        ci,
+    output [3:0] s,
+    output       co
+);
+cla_4bit u_cla (
+    .A(a),
+    .B(b),
+    .Cin(ci),
+    .Sum(s),
+    .Cout(co)
+);
+endmodule
+\end{lstlisting}
+\clearpage
+\subsection*{6.3 Verilog HDL设计代码：32位进位选择}
+循环中的$i$对应第3节的$j$。\texttt{[i*4 +: 4]}从第$i\times4$位向高位选取4位；\texttt{selected}一次性携带和位与进位，避免两者选用了不同的进位假设。
+\begin{lstlisting}
+`timescale 1ns / 1ps
+module carry_select_32bit(
+    input  [31:0] A,
+    input  [31:0] B,
+    input         Cin,
+    output [31:0] Sum,
+    output        Cout
+);
+wire [8:0] carry;
+assign carry[0] = Cin;
+cla_4bit u_adder_low (
+    .A(A[3:0]),
+    .B(B[3:0]),
+    .Cin(carry[0]),
+    .Sum(Sum[3:0]),
+    .Cout(carry[1])
+);
+genvar i;
+generate
+    for (i = 1; i < 8; i = i + 1) begin : GEN_CSLA
+        wire [3:0] sum0, sum1;
+        wire cout0, cout1;
+        wire [4:0] selected;
+        cla_4bit u_adder0 (
+            .A(A[i*4 +: 4]),
+            .B(B[i*4 +: 4]),
+            .Cin(1'b0),
+            .Sum(sum0),
+            .Cout(cout0)
+        );
+        cla_4bit u_adder1 (
+            .A(A[i*4 +: 4]),
+            .B(B[i*4 +: 4]),
+            .Cin(1'b1),
+            .Sum(sum1),
+            .Cout(cout1)
+        );
+        mux2 #(.WIDTH(5)) u_mux (
+            .d0({cout0, sum0}),
+            .d1({cout1, sum1}),
+            .sel(carry[i]),
+            .y(selected)
+        );
+        assign {carry[i+1], Sum[i*4 +: 4]} = selected;
+    end
+endgenerate
+assign Cout = carry[8];
+endmodule
+\end{lstlisting}
+\clearpage
+\subsection*{6.4 Verilog HDL设计代码：选择器与32位接口}
+\begin{lstlisting}
+`timescale 1ns / 1ps
+module mux2 #(
+    parameter WIDTH = 5
+)(
+    input  [WIDTH-1:0] d0,
+    input  [WIDTH-1:0] d1,
+    input              sel,
+    output [WIDTH-1:0] y
+);
+assign y = sel ? d1 : d0;
+endmodule
+\end{lstlisting}
+\begin{lstlisting}
+`timescale 1ns / 1ps
+module adder_32bits(
+    input  [31:0] a,
+    input  [31:0] b,
+    input         ci,
+    output [31:0] s,
+    output        co
+);
+carry_select_32bit u_csla (
+    .A(a),
+    .B(b),
+    .Cin(ci),
+    .Sum(s),
+    .Cout(co)
+);
+endmodule
+\end{lstlisting}
+\subsection*{6.5 调试与仿真环境记录}
+本工程采用接口包装模块，使老师测试文件中的小写端口$a,b,ci,s,co$对应设计核心的$A,B,Cin,Sum,Cout$。测试文件内容保持不变，接口差异由设计侧处理。
+
+中文路径传入ModelSim时曾导致测试文件无法打开。处理方法是将老师测试文件原样复制到工程内英文路径，并重新添加文件引用。该处理改变的是文件位置与工程引用，不改变激励内容。
+
+现有布局布线后仿真日志包含以下记录：
+\begin{quote}\small\ttfamily
+Loading work.adder\_32bits\_tb\\
+Loading work.adder\_32bits\\
+SDF Backannotation Successfully Completed
+\end{quote}
+
+
+\clearpage
+\subsection*{6.6 4位先行进位加法器功能仿真}
+老师测试文件的\texttt{DELY=100}，时间单位为ns，每隔100 ns切换一次输入，共10组。图中总线按十六进制显示，结果表使用十进制便于核对。
+\begin{figure}[H]\centering\includegraphics[width=\textwidth]{figure/cla.png}
+\caption{4位先行进位加法器功能仿真波形}\end{figure}
+\begin{center}
+\begin{tabular}{rrrrrrr}\toprule
+起始时间/ns & $a$ & $b$ & $ci$ & $a+b+ci$ & $s$ & $co$\\\midrule
+0&3&2&1&6&6&0\\100&3&2&0&5&5&0\\
+200&5&10&1&16&0&1\\300&5&10&0&15&15&0\\
+400&6&10&1&17&1&1\\500&6&10&0&16&0&1\\
+600&9&12&1&22&6&1\\700&9&12&0&21&5&1\\
+800&15&15&1&31&15&1\\900&15&15&0&30&14&1\\\bottomrule
+\end{tabular}\end{center}
+应满足$\{co,s\}=a+b+ci$，即$s=(a+b+ci)\bmod16$，$co=\lfloor(a+b+ci)/16\rfloor$。波形中的和位依次为$6,5,0,f,1,0,6,5,f,e$，进位在第三组起保持为1，与表中计算一致。
+
+其中$5+10+1=16$验证从低4位向最高进位溢出；$15+15+1=31$验证最大输入及进位同时有效。
+\subsection*{6.7 32位结果核对方法}
+32位结果按无符号33位加法核对：
+\[
+T=\{1'b0,a\}+\{1'b0,b\}+ci,\qquad s=T[31:0],\quad co=T[32].
+\]
+下一页列出10组预期值，逐项与功能仿真及时序仿真稳定区间比较。进位$co$表示无符号进位，不等同于有符号加法溢出标志。
+
+\clearpage
+\begin{landscape}
+\subsection*{6.8 32位进位选择加法器：功能仿真与时序仿真}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figure/rtl.png}\caption{32位进位选择加法器功能仿真波形（十六进制）}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=\linewidth]{figure/timing.png}\caption{32位进位选择加法器布局布线后时序仿真波形}\end{figure}
+\begin{center}\small
+\begin{tabular}{rccrcc}\toprule
+起始时间/ns & $a$（hex） & $b$（hex） & $ci$ & 预期$s$（hex） & 预期$co$\\\midrule
+0&\texttt{A0022475}&\texttt{85561C86}&0&\texttt{255840FB}&1\\
+100&\texttt{57B451C7}&\texttt{9712093B}&0&\texttt{EEC65B02}&0\\
+200&\texttt{A0000575}&\texttt{00004AB4}&0&\texttt{A0005029}&0\\
+300&\texttt{4BBC3B1E}&\texttt{5AA64395}&0&\texttt{A6627EB3}&0\\
+400&\texttt{0145B475}&\texttt{67845C86}&1&\texttt{68CA10FC}&0\\
+500&\texttt{F00041C7}&\texttt{9677693B}&1&\texttt{8677AB03}&1\\
+600&\texttt{451BCD75}&\texttt{30981AB4}&1&\texttt{75B3E82A}&0\\
+700&\texttt{00002B1E}&\texttt{D3950000}&1&\texttt{D3952B1F}&0\\
+800&\texttt{00000000}&\texttt{00000000}&0&\texttt{00000000}&0\\
+900&\texttt{FFFFFFF0}&\texttt{0000000F}&1&\texttt{00000000}&1\\
+\bottomrule\end{tabular}\end{center}
+功能仿真与时序仿真的10组稳定结果均与表中33位加法一致。时序波形在输入变化后出现输出延迟与部分瞬态跳变；例如700 ns附近的$co$有短暂脉冲，随后稳定为0。此时$s=\texttt{D3952B1F}$，包含输入进位1，不能遗漏。图中的\texttt{/glbl/GSR}为实现仿真的全局信号，不是本加法器的时钟。
+\end{landscape}
+
+\begin{landscape}
+\subsection*{6.9 传播延迟观察}
+\begin{figure}[H]\centering
+\includegraphics[width=0.91\linewidth,height=10.4cm,keepaspectratio]{figure/delay.png}
+\caption{最后一组输入转换的局部时序波形与游标读数}
+\end{figure}
+输入在$900000\,\mathrm{ps}$由全0切换到$a=\texttt{FFFFFFF0},b=\texttt{0000000F},ci=1$；图中另一游标位于$911319\,\mathrm{ps}$，差值为$11319\,\mathrm{ps}=11.319\,\mathrm{ns}$。稳定结果为$\{co,s\}=\texttt{1\_00000000}$。局部图可见和总线在稳定前多次跳变，进位由0变为1。
+
+这两个游标给出的是该次输入转换的观察估计。
+
+\section*{七、数据分析与讨论}
+4位测试覆盖了输入进位改变、低4位溢出和最大操作数组合；32位测试包含普通加法、输出进位、全0和全位进位传播。
+RTL功能仿真用于验证逻辑关系，布局布线后仿真还包含器件与互连的延迟。不同路径的到达时间不一致，会使组合输出暂时显示中间值或毛刺；只要在观察窗口稳定后与预期一致，就不能仅凭过渡期波形判定算术功能错误。若输出用于同步系统，仍需通过建立时间、保持时间和静态时序分析确定合法采样条件。
+
+从结构看，本设计通过重复高位分块的CLA换取预计算能力，但分块间仍有7级选择关系。实现工具会优化和映射RTL，实际延迟受LUT映射、扇出、布线等因素影响。
+本实验实现了4位先行进位加法器与8分块32位进位选择加法器，使用老师提供的测试文件得到功能仿真结果。所记录的两组各10项测试中，稳定输出均符合完整位宽的无符号加法结果。
+
+32位布局布线后时序仿真日志确认SDF反标注完成，波形显示了传播延迟与过渡期毛刺。最后一次输入转换的游标差为11.319 ns，仅作为该次转换的延迟观察记录。
+\section*{九、心得与体会}
+本实验中需要同时关注逻辑表达式、模块接口和结果位宽。采用包装模块可以保持老师测试文件不变，同时保留核心模块的原接口；以$\{co,s\}$核对结果，可以避免将进位输出遗漏。仿真图必须结合激励时间、信号进制和稳定区间解释，单看某一时刻的数值不足以判断整体功能。
+
+对时序结果的理解也应区分“某次输入转换的响应时间”与“电路最大传播延迟”。后续若要比较不同加法器结构，应在相同器件、约束和实现条件下，记录资源与静态时序数据，再进行速度和面积的比较。
+
+\clearpage
+\section*{十、思考题}
+\subsection*{1. 为什么要进行时序仿真？}
+功能仿真主要验证设计描述的逻辑关系，通常不能反映布局布线后各条路径的实际延迟。时序仿真通过实现网表及SDF延迟反标注，观察输入变化后的响应时间、毛刺与稳定过程，帮助判断输出何时可被可靠使用。本实验中功能波形的稳定结果与时序波形一致，但后者在切换附近出现延迟与短暂脉冲，说明算术关系正确并不意味着输出会立即稳定。
+
+时序仿真结果依赖于具体输入激励和反标注模型，不能替代覆盖所有约束路径的静态时序分析；也不能与真实开发板测量完全等同。
+\subsection*{2. 采用流水线技术有什么优缺点？}
+流水线在较长组合路径之间插入寄存器，使每个时钟周期仅承担部分逻辑运算。四级32位流水线加法器可将计算分成四段8位加法，同时寄存部分和、进位和后续操作数，使同一笔输入的各部分在级间保持一致。
+
+优点是缩短每一级的组合路径，在满足时序约束的条件下提高可用时钟频率；流水线填满后，通常可每周期接收并输出一笔结果。缺点是增加寄存器、时钟与控制开销，输出需等待多个周期，且必须处理数据对齐和初始无效结果。
+
+若采用四个计算阶段并在各阶段末尾寄存，从首级采样到第四级输出的过程跨越四个处理阶段；精确周期计数需明确输入、输出寄存器边界。指导书图5.7还画出输入寄存器，因此不能脱离具体接口直接认定所有实现都有相同延迟。吞吐率表示单位时间完成的运算数，单笔延迟表示一笔输入到其输出的等待时间，提高吞吐率不等于缩短单笔延迟。本次未提交流水线仿真结果，上述为原理讨论。
+
+\end{document}

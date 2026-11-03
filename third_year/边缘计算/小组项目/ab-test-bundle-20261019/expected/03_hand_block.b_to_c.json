@@ -1,0 +1,74 @@
+{
+  "find_object_key": {
+    "object": {
+      "object_id": "key_01",
+      "class_name": "key",
+      "state": "VISIBLE",
+      "position": "BOTTOM_CENTER",
+      "last_position": "BOTTOM_CENTER",
+      "last_seen": 1792334981.8308034,
+      "occluded_by": null,
+      "confidence": 0.9343,
+      "state_reason": "VISIBLE_DETECTION_MATCHED"
+    }
+  },
+  "list_objects": {
+    "objects": [
+      {
+        "object_id": "book_01",
+        "class_name": "book",
+        "state": "VISIBLE",
+        "position": "CENTER_RIGHT",
+        "last_position": "CENTER_RIGHT",
+        "last_seen": 1792334981.8308034,
+        "occluded_by": null,
+        "confidence": 0.938,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "earphone_case_01",
+        "class_name": "earphone_case",
+        "state": "VISIBLE",
+        "position": "TOP_CENTER",
+        "last_position": "TOP_CENTER",
+        "last_seen": 1792334981.8308034,
+        "occluded_by": null,
+        "confidence": 0.944,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "key_01",
+        "class_name": "key",
+        "state": "VISIBLE",
+        "position": "BOTTOM_CENTER",
+        "last_position": "BOTTOM_CENTER",
+        "last_seen": 1792334981.8308034,
+        "occluded_by": null,
+        "confidence": 0.9343,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "mouse_01",
+        "class_name": "mouse",
+        "state": "VISIBLE",
+        "position": "CENTER_LEFT",
+        "last_position": "CENTER_LEFT",
+        "last_seen": 1792334981.8308034,
+        "occluded_by": null,
+        "confidence": 0.9599,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      },
+      {
+        "object_id": "phone_01",
+        "class_name": "phone",
+        "state": "VISIBLE",
+        "position": "TOP_CENTER",
+        "last_position": "TOP_CENTER",
+        "last_seen": 1792334981.8308034,
+        "occluded_by": null,
+        "confidence": 0.9434,
+        "state_reason": "VISIBLE_DETECTION_MATCHED"
+      }
+    ]
+  }
+}

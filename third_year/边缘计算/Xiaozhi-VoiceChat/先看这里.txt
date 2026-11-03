@@ -1,0 +1,25 @@
+本项目已准备好电脑辅助环境、官方源码与两种 OLED 固件，但尚未烧录设备。
+
+目录：D:\electronic_science\profession_courses\third_year\边缘计算\Xiaozhi-VoiceChat
+
+1. 先阅读 README.md 的接线表，核对麦克风、功放和 OLED。
+2. 接上 USB 数据线，在本目录打开 PowerShell，运行：
+   .\.venv\Scripts\python.exe voice.py ports
+   当前检查只发现蓝牙串口，没有发现可确认的 ESP32 USB 串口。不要把示例 COM5 当作设备端口。
+3. 按屏幕规格选固件：
+   SSD1306 128×32：firmware\v2.5.2\v2.5.2_bread-compact-wifi\merged-binary.bin
+   SSD1306 128×64：firmware\v2.5.2\v2.5.2_bread-compact-wifi-128x64\merged-binary.bin
+   其他屏幕或接线不同：先核对板卡适配，不直接使用上述镜像。
+4. 将下面 COM实际端口 替换为第 2 步识别的 USB 串口。以下命令只预览：
+   .\.venv\Scripts\python.exe voice.py flash --port COM实际端口 --image '.\firmware\v2.5.2\v2.5.2_bread-compact-wifi\merged-binary.bin' --merged
+   这是 128×32 示例；128×64 需要换路径。确认后在末尾增加 --execute 才写入。
+5. 上电后按设备提示配网，登录 https://xiaozhi.me/ 完成绑定，设置模型与角色，然后开始语音对话。
+
+不需要数据库，不需要启动原 DeskFinder-MCP 项目，也不需要 MCP 接入点令牌。
+官方源码在 firmware-source；它来自记录在 SOURCE_REVISION.txt 的 main 提交，与 v2.5.2 预编译镜像不保证是同一提交。首次体验建议使用上面的官方预编译固件。
+
+已验证：Python 与 PowerShell 语法、辅助环境依赖、固件 ZIP 完整性和本地 SHA256、合并镜像起始 ESP32-S3 镜像头校验、烧录预览与显式执行开关的模拟检查。镜像头校验不代表全部分区已验证或硬件适配通过。
+未验证：实物接线、ESP-IDF 编译、实际烧录、配网、云端绑定、麦克风采集和扬声器播放。
+requirements-lock.txt 记录此次安装的依赖；重新安装可使用虚拟环境 Python 执行 -m pip install -r requirements-lock.txt。
+
+来源：README.md 末尾列有官方项目、GPIO、发布页及教程链接。

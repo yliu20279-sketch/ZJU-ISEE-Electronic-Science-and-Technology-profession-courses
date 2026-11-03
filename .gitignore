@@ -1,0 +1,31 @@
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.dmp
+*.wdb
+*.pb
+*.vdi
+
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.gen/
+*.ip_user_files/
+
+# ModelSim generated files
+work/
+modelsim_lib/
+transcript
+vsim.wlf
+
+# LaTeX temporary files
+*.aux
+*.out
+*.toc
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc

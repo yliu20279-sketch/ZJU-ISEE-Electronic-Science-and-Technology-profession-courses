@@ -1,0 +1,29 @@
+schema_version: "1.0"
+
+# These values are development defaults, not confirmed properties of A's data.
+# They must be tuned after measuring real FPS, bbox jitter and missed detections.
+detection:
+  minimum_confidence: 0.30
+  # A new detection remains tentative until matched in this many consecutive frames.
+  new_object_confirmation_frames: 2
+
+association:
+  maximum_normalized_center_distance: 0.10
+  minimum_iou_for_match: 0.10
+
+state_machine:
+  temporary_missing_frames: 2
+  occlusion_check_from_missing_frames: 3
+  lost_after_missing_frames: 10
+  missing_confidence_decay: 0.10
+
+memory:
+  history_limit: 20
+
+occlusion:
+  movement_threshold: 0.03
+  movement_lookback_observations: 4
+  minimum_visible_observations: 2
+  minimum_coverage_ratio: 0.50
+  minimum_evidence_score: 4
+  cover_removed_grace_frames: 2

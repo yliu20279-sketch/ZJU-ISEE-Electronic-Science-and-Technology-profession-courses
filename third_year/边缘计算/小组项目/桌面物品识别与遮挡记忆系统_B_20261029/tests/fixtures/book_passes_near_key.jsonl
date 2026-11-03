@@ -1,0 +1,4 @@
+{"schema_version":"1.0","frame_id":1,"timestamp":1600.0,"image":{"width":1280,"height":720},"detections":[{"class_name":"key","confidence":0.91,"bbox":[900,300,980,350]},{"class_name":"book","confidence":0.95,"bbox":[300,50,550,220]}]}
+{"schema_version":"1.0","frame_id":2,"timestamp":1600.2,"image":{"width":1280,"height":720},"detections":[{"class_name":"key","confidence":0.90,"bbox":[901,300,981,350]},{"class_name":"book","confidence":0.94,"bbox":[500,50,750,220]}]}
+{"schema_version":"1.0","frame_id":3,"timestamp":1600.4,"image":{"width":1280,"height":720},"detections":[{"class_name":"book","confidence":0.95,"bbox":[700,50,950,220]}]}
+{"schema_version":"1.0","frame_id":4,"timestamp":1600.6,"image":{"width":1280,"height":720},"detections":[{"class_name":"key","confidence":0.88,"bbox":[903,301,983,351]},{"class_name":"book","confidence":0.95,"bbox":[900,50,1150,220]}]}
